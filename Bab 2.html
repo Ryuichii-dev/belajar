@@ -1,0 +1,1501 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Materi 2: يَوْمِيَّاتُنَا (Keseharian Kita) — Bahasa Arab Kelas 8 SMP/MTs</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans (UI Bahasa Indonesia) & Amiri (Fallback Teks Arab) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Konfigurasi Tailwind kustom seragam dengan Bab 1 (Tema Islami Edukatif Modern) -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            cream: {
+              50: '#fdfcf9',
+              100: '#faf6ee',
+              200: '#f3eadb',
+            },
+            emeraldbrand: {
+              50: '#ecfdf5',
+              100: '#d1fae5',
+              200: '#a7f3d0',
+              600: '#059669',
+              700: '#047857',
+              800: '#065f46',
+              900: '#064e3b',
+            },
+            goldsoft: {
+              50: '#fffbeb',
+              100: '#fef3c7',
+              400: '#fbbf24',
+              500: '#f59e0b',
+              600: '#d97706',
+              700: '#b45309',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* =====================================================================
+       TIPOGRAFI ARAB WAJIB: Traditional Arabic, 18pt, RTL, line-height 2.1
+       ===================================================================== */
+    .arabic-text {
+      font-family: 'Traditional Arabic', 'Amiri', serif;
+      font-size: 18pt;
+      direction: rtl;
+      line-height: 2.1;
+      font-feature-settings: "kern" 1, "liga" 1;
+    }
+
+    /* Motif geometris Islami lembut untuk latar belakang header */
+    .islamic-header-bg {
+      background: linear-gradient(135deg, #064e3b 0%, #047857 55%, #0f766e 100%);
+      background-image:
+        radial-gradient(rgba(255, 255, 255, 0.11) 1.2px, transparent 1.2px),
+        radial-gradient(rgba(251, 191, 36, 0.15) 1.2px, transparent 1.2px),
+        linear-gradient(135deg, #064e3b 0%, #047857 55%, #0f766e 100%);
+      background-size: 26px 26px, 26px 26px, 100% 100%;
+      background-position: 0 0, 13px 13px, 0 0;
+    }
+
+    /* Efek blur lembut untuk Mode Hafalan */
+    .hafalan-blurred {
+      filter: blur(7px);
+      user-select: none;
+      opacity: 0.42;
+      transition: filter 0.25s ease, opacity 0.25s ease;
+    }
+    .hafalan-revealed {
+      filter: blur(0);
+      user-select: auto;
+      opacity: 1;
+      transition: filter 0.25s ease, opacity 0.25s ease;
+    }
+
+    /* Animasi gelombang equalizer saat audio kartu sedang diputar */
+    @keyframes eqWave {
+      0%, 100% { transform: scaleY(0.35); }
+      50% { transform: scaleY(1); }
+    }
+    .eq-bar {
+      transform-origin: bottom;
+      animation: eqWave 0.75s ease-in-out infinite;
+    }
+    .eq-bar:nth-child(2) { animation-delay: 0.18s; }
+    .eq-bar:nth-child(3) { animation-delay: 0.36s; }
+
+    /* Animasi muncul halus */
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-fade-up {
+      animation: fadeSlideUp 0.26s ease-out forwards;
+    }
+
+    /* Menyembunyikan scrollbar horizontal pada tab di mobile */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Styling kustom slider progress bar audio Qira'ah */
+    input[type="range"].audio-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      background: transparent;
+      cursor: pointer;
+    }
+    input[type="range"].audio-slider::-webkit-slider-runnable-track {
+      height: 6px;
+      border-radius: 9999px;
+      background: #d1fae5;
+    }
+    input[type="range"].audio-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border-radius: 9999px;
+      background: #047857;
+      border: 2.5px solid #ffffff;
+      box-shadow: 0 1px 4px rgba(6, 78, 59, 0.35);
+      margin-top: -5px;
+      transition: transform 0.15s ease;
+    }
+    input[type="range"].audio-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.15);
+    }
+    input[type="range"].audio-slider::-moz-range-track {
+      height: 6px;
+      border-radius: 9999px;
+      background: #d1fae5;
+    }
+    input[type="range"].audio-slider::-moz-range-thumb {
+      width: 16px;
+      height: 16px;
+      border-radius: 9999px;
+      background: #047857;
+      border: 2.5px solid #ffffff;
+      box-shadow: 0 1px 4px rgba(6, 78, 59, 0.35);
+    }
+  </style>
+</head>
+
+<body class="bg-cream-50 text-slate-800 font-sans antialiased min-h-screen pb-28 selection:bg-emeraldbrand-100 selection:text-emeraldbrand-900">
+
+  <!-- ==================== NOTIFIKASI TOAST (ERROR AUDIO / INFO) ==================== -->
+  <div id="toast-container"
+       role="status"
+       aria-live="polite"
+       class="fixed top-4 left-1/2 -translate-x-1/2 z-[60] w-[calc(100%-2rem)] max-w-md pointer-events-none transition-all duration-300 opacity-0 -translate-y-4">
+    <div class="pointer-events-auto flex items-start gap-3 px-4 py-3.5 rounded-2xl bg-slate-900/95 text-white shadow-xl border border-amber-400/40 backdrop-blur-md">
+      <div class="w-8 h-8 rounded-xl bg-amber-500/20 text-amber-300 flex items-center justify-center shrink-0 mt-0.5">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+        </svg>
+      </div>
+      <div class="flex-1 min-w-0">
+        <p class="text-xs font-bold text-amber-300 uppercase tracking-wide">Audio Belum Ditemukan</p>
+        <p id="toast-message" class="text-xs sm:text-sm text-slate-100 mt-0.5 break-words leading-snug"></p>
+      </div>
+      <button type="button" id="toast-close" aria-label="Tutup notifikasi"
+              class="text-slate-400 hover:text-white p-1 rounded-lg transition-colors cursor-pointer">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== HEADER ATAS ==================== -->
+  <header class="islamic-header-bg relative overflow-hidden text-white shadow-lg rounded-b-3xl">
+    <!-- Dekorasi cahaya lembut -->
+    <div class="pointer-events-none absolute -top-16 -right-14 w-56 h-56 rounded-full bg-emerald-300/15 blur-3xl"></div>
+    <div class="pointer-events-none absolute -bottom-16 -left-14 w-52 h-52 rounded-full bg-amber-400/20 blur-3xl"></div>
+
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-5 pb-7 relative z-10">
+      <!-- Baris navigasi atas: Tombol kembali ke Dashboard & Badge Bab -->
+      <div class="flex flex-wrap items-center justify-between gap-2.5 mb-5">
+        <a href="index.html"
+           class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white/15 hover:bg-white/25 border border-white/20 backdrop-blur-sm text-white transition-all active:scale-[0.98]">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+          </svg>
+          Kembali ke Dashboard
+        </a>
+
+        <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-[11px] sm:text-xs font-bold tracking-wider uppercase bg-amber-400/20 border border-amber-300/35 text-amber-100">
+          <span class="w-2 h-2 rounded-full bg-amber-300"></span>
+          Bab 2 &bull; Kelas 8 SMP/MTs
+        </span>
+      </div>
+
+      <!-- Judul Utama & Navigasi Cepat Bagian -->
+      <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-5">
+        <div class="text-center md:text-left">
+          <div class="inline-block md:block">
+            <h1 class="arabic-text font-bold text-white drop-shadow-sm !leading-[1.75]" dir="rtl" lang="ar">
+              يَوْمِيَّاتُنَا
+            </h1>
+          </div>
+          <p class="text-xl sm:text-2xl md:text-3xl font-extrabold tracking-tight text-white -mt-1">
+            Yaumiyyātunā <span class="text-amber-300 font-semibold">— Keseharian Kita</span>
+          </p>
+          <p class="text-xs sm:text-sm text-emerald-100/95 mt-1.5 max-w-xl leading-relaxed">
+            Pelajari 7 kosakata (mufrodat) aktivitas sehari-hari lengkap dengan gambar dan pelafalan audio, dilanjutkan dengan 5 rangkaian teks bacaan (Qira'ah) berharakat dan tanpa harakat.
+          </p>
+        </div>
+
+        <!-- Quick Navigation Pills -->
+        <nav aria-label="Navigasi Cepat Materi" class="flex items-center justify-center md:justify-end gap-2.5 shrink-0">
+          <a href="#bagian-mufrodat" id="pill-mufrodat"
+             class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-emeraldbrand-800 shadow-sm hover:bg-amber-50 transition-all">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+            </svg>
+            Kartu Mufrodat
+          </a>
+          <a href="#bagian-qiraah" id="pill-qiraah"
+             class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-emerald-950/40 text-white border border-white/25 hover:bg-white/20 transition-all">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+            </svg>
+            5 Teks Qira'ah
+          </a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== KONTEN UTAMA ==================== -->
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 mt-7 space-y-12">
+
+    <!-- ==================== BAGIAN 1: KARTU MUFRODAT (7 KOSAKATA) ==================== -->
+    <section id="bagian-mufrodat" class="scroll-mt-6">
+      <!-- Header Bagian 1 + Tombol Mode Hafalan -->
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3.5 mb-5">
+        <div class="flex items-center gap-3.5">
+          <div class="w-11 h-11 rounded-2xl bg-emeraldbrand-50 border border-emeraldbrand-200 flex items-center justify-center text-emeraldbrand-700 shadow-sm shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+            </svg>
+          </div>
+          <div>
+            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 leading-tight flex flex-wrap items-center gap-2">
+              <span>Kartu Mufrodat</span>
+              <span class="arabic-text font-bold text-emeraldbrand-700 !leading-none" dir="rtl" lang="ar">المُفْرَدَاتُ</span>
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
+              Klik tombol speaker pada tiap kartu untuk mendengarkan pelafalan kosakata kegiatan sehari-hari.
+            </p>
+          </div>
+        </div>
+
+        <!-- Tombol Toggle Mode Hafalan -->
+        <button type="button" id="btn-hafalan"
+                aria-pressed="false"
+                class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold border border-amber-300 bg-amber-50 text-amber-800 hover:bg-amber-100 active:scale-[0.98] transition-all shadow-sm cursor-pointer shrink-0">
+          <svg id="icon-hafalan-off" class="w-4 h-4 text-goldsoft-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" />
+          </svg>
+          <svg id="icon-hafalan-on" class="w-4 h-4 hidden text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+          </svg>
+          <span id="label-hafalan">Mode Hafalan</span>
+        </button>
+      </div>
+
+      <!-- Banner Panduan Mode Hafalan -->
+      <div id="banner-hafalan" class="hidden mb-5 px-4 py-3.5 rounded-2xl bg-amber-50 border border-amber-200 text-amber-900 text-xs sm:text-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-xs">
+        <div class="flex items-start sm:items-center gap-2.5">
+          <span class="flex items-center justify-center w-6 h-6 rounded-full bg-amber-200 text-amber-900 font-extrabold text-xs shrink-0">!</span>
+          <span><strong>Mode Hafalan Aktif:</strong> Tulisan Latin &amp; Arti disembunyikan. Klik/ketuk kartu mana saja untuk mengintip jawabannya satu per satu.</span>
+        </div>
+        <button type="button" id="btn-reset-intip"
+                class="self-end sm:self-auto px-3 py-1.5 rounded-lg bg-amber-200/70 hover:bg-amber-200 text-xs font-bold text-amber-950 transition-colors shrink-0 cursor-pointer">
+          Tutup Semua
+        </button>
+      </div>
+
+      <!-- Sub-header Kelompok Kosakata -->
+      <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 px-1 border-l-4 border-emeraldbrand-700 pl-3 mb-4">
+        <h3 class="text-sm sm:text-base font-extrabold text-emeraldbrand-900 tracking-tight">
+          Kosakata Aktivitas Sehari-hari (أَفْعَالٌ يَوْمِيَّةٌ)
+        </h3>
+        <span class="text-xs text-slate-500">7 kosakata kata kerja (fi'il mudhari') kegiatan pagi hari</span>
+      </div>
+
+      <!-- Container Grid Kartu Mufrodat Dinamis -->
+      <div id="mufrodat-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <!-- Dirender oleh JavaScript -->
+      </div>
+    </section>
+
+    <!-- Pemisah Visual Elegan -->
+    <div class="flex items-center justify-center gap-4 py-2" aria-hidden="true">
+      <div class="h-px flex-1 bg-gradient-to-r from-transparent via-emeraldbrand-200 to-emeraldbrand-600/40"></div>
+      <div class="flex items-center gap-1.5 text-goldsoft-600">
+        <span class="w-1.5 h-1.5 rounded-full bg-goldsoft-500"></span>
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8L12 2z" />
+        </svg>
+        <span class="w-1.5 h-1.5 rounded-full bg-goldsoft-500"></span>
+      </div>
+      <div class="h-px flex-1 bg-gradient-to-l from-transparent via-emeraldbrand-200 to-emeraldbrand-600/40"></div>
+    </div>
+
+    <!-- ==================== BAGIAN 2: 5 TEKS BACAAN (QIRA'AH) ==================== -->
+    <section id="bagian-qiraah" class="scroll-mt-6">
+      <!-- Judul Bagian 2 -->
+      <div class="flex items-center gap-3.5 mb-5">
+        <div class="w-11 h-11 rounded-2xl bg-amber-50 border border-amber-200 flex items-center justify-center text-goldsoft-600 shadow-sm shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+          </svg>
+        </div>
+        <div>
+          <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 leading-tight flex flex-wrap items-center gap-2">
+            <span class="arabic-text font-bold text-emeraldbrand-800 !leading-none" dir="rtl" lang="ar">القِرَاءَةُ</span>
+            <span class="text-slate-700 font-bold text-base sm:text-lg">(Teks Bacaan — 5 Bagian)</span>
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
+            Pilih Teks 1 hingga Teks 5, dengarkan audionya, dan latih membaca dengan atau tanpa harakat.
+          </p>
+        </div>
+      </div>
+
+      <!-- Tab Pilihan Teks 1 sampai Teks 5 -->
+      <div id="qiraah-tabs"
+           class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2 mb-4"
+           role="tablist"
+           aria-label="Pilih Teks Bacaan Qira'ah">
+        <!-- Dirender dinamis oleh JavaScript -->
+      </div>
+
+      <!-- Kartu Utama Qira'ah -->
+      <article class="bg-white rounded-3xl shadow-md border border-cream-200 overflow-hidden">
+        <!-- Garis Aksen Atas Gradien Emerald - Emas -->
+        <div class="h-2 w-full bg-gradient-to-r from-emeraldbrand-800 via-emeraldbrand-600 to-goldsoft-500"></div>
+
+        <div class="p-5 sm:p-8 space-y-6">
+
+          <!-- Header Ringkas Teks Aktif -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-cream-200">
+            <div class="flex items-center gap-3">
+              <span id="qiraah-step-badge"
+                    class="inline-flex items-center justify-center px-3 py-1 rounded-xl text-xs font-extrabold bg-emeraldbrand-700 text-white shadow-xs">
+                Teks 1 / 5
+              </span>
+              <div>
+                <h3 id="qiraah-active-title" class="text-sm sm:text-base font-extrabold text-slate-900 leading-snug">
+                  Bangun Pagi &amp; Bersiap ke Sekolah
+                </h3>
+                <p id="qiraah-active-time" class="text-xs text-slate-500">Waktu: 04.30 Pagi</p>
+              </div>
+            </div>
+            <span id="qiraah-audio-filename"
+                  class="text-[11px] font-semibold text-emeraldbrand-800 bg-emeraldbrand-50 border border-emeraldbrand-200 px-3 py-1 rounded-full">
+              Audio/teks 1.mpeg
+            </span>
+          </div>
+
+          <!-- ===== PEMUTAR AUDIO KUSTOM QIRA'AH (Audio/teks 1..5.mpeg) ===== -->
+          <div class="rounded-2xl bg-gradient-to-br from-emeraldbrand-50 via-cream-50 to-amber-50/50 border border-emeraldbrand-200/80 p-4 sm:p-5">
+            <!-- Elemen audio HTML5 asli (tersembunyi, dikontrol via custom player modern) -->
+            <audio id="qiraah-audio" preload="metadata"></audio>
+
+            <div class="flex flex-col sm:flex-row sm:items-center gap-4">
+              <!-- Tombol Play / Pause Utama -->
+              <div class="flex items-center gap-3.5">
+                <button type="button" id="qiraah-play-btn"
+                        aria-label="Putar Audio Teks Qira'ah"
+                        class="w-[52px] h-[52px] rounded-2xl bg-emeraldbrand-700 hover:bg-emeraldbrand-800 text-white flex items-center justify-center shadow-md active:scale-95 transition-all shrink-0 cursor-pointer">
+                  <!-- Ikon Play -->
+                  <svg id="qiraah-icon-play" class="w-6 h-6 ml-0.5" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M8 5.14v14l11-7-11-7z" />
+                  </svg>
+                  <!-- Ikon Pause -->
+                  <svg id="qiraah-icon-pause" class="w-6 h-6 hidden" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M6 5h4v14H6V5zm8 0h4v14h-4V5z" />
+                  </svg>
+                </button>
+
+                <div class="sm:hidden">
+                  <p id="qiraah-audio-label-mobile" class="text-sm font-extrabold text-emeraldbrand-900">Audio Teks 1</p>
+                  <p id="qiraah-status-text-mobile" class="text-[11px] font-medium text-slate-500">Siap diputar</p>
+                </div>
+              </div>
+
+              <!-- Progress Bar & Waktu -->
+              <div class="flex-1 min-w-0">
+                <div class="hidden sm:flex items-center justify-between mb-1.5">
+                  <span id="qiraah-audio-label" class="text-xs font-extrabold text-emeraldbrand-900 flex items-center gap-1.5">
+                    <svg class="w-4 h-4 text-goldsoft-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+                    </svg>
+                    Audio Bacaan Teks 1
+                  </span>
+                  <span id="qiraah-status-text" class="text-[11px] font-semibold text-emeraldbrand-700 bg-white/80 px-2.5 py-0.5 rounded-full border border-emeraldbrand-100">
+                    Siap diputar
+                  </span>
+                </div>
+
+                <!-- Slider Seek -->
+                <input type="range" id="qiraah-slider" min="0" max="100" value="0" step="0.1"
+                       aria-label="Progres audio Qira'ah"
+                       class="audio-slider w-full" />
+
+                <!-- Indikator Waktu & Tombol Kecepatan -->
+                <div class="flex flex-wrap items-center justify-between gap-2 mt-1.5">
+                  <div class="text-xs font-mono font-bold text-slate-600">
+                    <span id="qiraah-current-time">00:00</span>
+                    <span class="text-slate-400 mx-1">/</span>
+                    <span id="qiraah-duration">00:00</span>
+                  </div>
+
+                  <!-- Pilihan Kecepatan Putar (0.75x / 1x / 1.25x) -->
+                  <div class="flex items-center gap-1 bg-white/90 p-1 rounded-xl border border-emeraldbrand-100" role="group" aria-label="Kecepatan putar audio">
+                    <span class="text-[10px] font-bold text-slate-400 uppercase px-1.5 hidden sm:inline">Kecepatan</span>
+                    <button type="button" data-speed="0.75"
+                            class="speed-btn px-2.5 py-1 rounded-lg text-[11px] font-bold text-slate-600 hover:text-emeraldbrand-800 transition-all cursor-pointer">
+                      0.75x
+                    </button>
+                    <button type="button" data-speed="1"
+                            class="speed-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-emeraldbrand-700 text-white shadow-xs transition-all cursor-pointer">
+                      1x
+                    </button>
+                    <button type="button" data-speed="1.25"
+                            class="speed-btn px-2.5 py-1 rounded-lg text-[11px] font-bold text-slate-600 hover:text-emeraldbrand-800 transition-all cursor-pointer">
+                      1.25x
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ===== PILIHAN MODE BACA: DENGAN HARAKAT / TANPA HARAKAT ===== -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Pilihan Tampilan Teks</p>
+              <p class="text-xs text-slate-400">Pilih bacaan berharakat lengkap atau gundul (tanpa harakat) untuk latihan.</p>
+            </div>
+
+            <!-- Segmented Switch Mencolok -->
+            <div class="inline-grid grid-cols-2 p-1.5 rounded-2xl bg-cream-100 border border-cream-200 shadow-inner w-full sm:w-auto"
+                 role="tablist" aria-label="Pilihan mode harakat teks Qira'ah">
+              <button type="button" id="btn-mode-harakat" role="tab" aria-selected="true"
+                      class="flex flex-col items-center justify-center px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-emeraldbrand-700 text-white shadow-sm transition-all cursor-pointer">
+                <span>Dengan Harakat</span>
+                <span class="arabic-text text-amber-200 !text-[13pt] !leading-[1.3] font-normal" dir="rtl" lang="ar">بِالتَّشْكِيل</span>
+              </button>
+              <button type="button" id="btn-mode-tanpa" role="tab" aria-selected="false"
+                      class="flex flex-col items-center justify-center px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:text-emeraldbrand-800 transition-all cursor-pointer">
+                <span>Tanpa Harakat</span>
+                <span class="arabic-text text-slate-500 !text-[13pt] !leading-[1.3] font-normal" dir="rtl" lang="ar">بِدُونِ تَشْكِيل</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- ===== KOTAK TEKS ARAB QIRA'AH ===== -->
+          <div class="relative rounded-2xl bg-cream-50 border-2 border-emeraldbrand-100 p-5 sm:p-8 shadow-inner">
+            <!-- Ornamen sudut emas halus -->
+            <div class="pointer-events-none absolute top-2.5 right-2.5 w-5 h-5 border-t-2 border-r-2 border-goldsoft-400/80 rounded-tr-lg"></div>
+            <div class="pointer-events-none absolute bottom-2.5 left-2.5 w-5 h-5 border-b-2 border-l-2 border-goldsoft-400/80 rounded-bl-lg"></div>
+
+            <!-- Badge penanda mode aktif -->
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-dashed border-emeraldbrand-200/70">
+              <span id="badge-qiraah-mode"
+                    class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold bg-emeraldbrand-100 text-emeraldbrand-900">
+                <span class="w-2 h-2 rounded-full bg-emeraldbrand-600"></span>
+                Mode: Dengan Harakat (بِالتَّشْكِيل)
+              </span>
+              <span id="qiraah-subtitle-tag" class="text-[11px] font-semibold text-slate-400">
+                Teks 1 • Bangun Pagi &amp; Bersiap
+              </span>
+            </div>
+
+            <!-- Container Paragraf Teks Arab (Traditional Arabic, 18pt, RTL, line-height 2.1) -->
+            <div id="qiraah-text-display" class="space-y-4 animate-fade-up" dir="rtl" lang="ar">
+              <!-- Dirender oleh JavaScript -->
+            </div>
+          </div>
+
+          <!-- ===== TOMBOL TERJEMAHAN & NAVIGASI ANTAR TEKS ===== -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
+            <button type="button" id="btn-terjemahan"
+                    aria-expanded="false"
+                    aria-controls="box-terjemahan"
+                    class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-emeraldbrand-700 text-white hover:bg-emeraldbrand-800 active:scale-[0.98] transition-all shadow-sm cursor-pointer">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129" />
+              </svg>
+              <span id="label-terjemahan">Tampilkan Terjemahan</span>
+            </button>
+
+            <!-- Tombol Navigasi Teks Sebelumnya / Selanjutnya -->
+            <div class="flex items-center justify-between sm:justify-end gap-2">
+              <button type="button" id="btn-prev-teks"
+                      class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border border-slate-200 bg-white text-slate-700 hover:border-emeraldbrand-600 hover:text-emeraldbrand-700 disabled:opacity-40 disabled:pointer-events-none transition-all cursor-pointer">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+                </svg>
+                Sebelumnya
+              </button>
+              <button type="button" id="btn-next-teks"
+                      class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold border border-emeraldbrand-200 bg-emeraldbrand-50 text-emeraldbrand-800 hover:bg-emeraldbrand-100 disabled:opacity-40 disabled:pointer-events-none transition-all cursor-pointer">
+                Selanjutnya
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Kotak Terjemahan (Tersembunyi secara default) -->
+          <div id="box-terjemahan" class="hidden rounded-2xl bg-emeraldbrand-50/70 border border-emeraldbrand-200 p-5 animate-fade-up">
+            <div class="flex items-center gap-2 mb-2.5">
+              <span id="terjemahan-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emeraldbrand-700 text-white uppercase tracking-wide">
+                Terjemahan Bahasa Indonesia — Teks 1
+              </span>
+            </div>
+            <div id="terjemahan-content" class="space-y-2.5 text-sm sm:text-[15px] text-slate-700 leading-relaxed">
+              <!-- Dirender oleh JavaScript -->
+            </div>
+          </div>
+
+        </div>
+      </article>
+    </section>
+
+  </main>
+
+  <!-- ==================== FOOTER NAVIGASI TETAP (FIXED BOTTOM NAV) ==================== -->
+  <footer class="fixed bottom-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-t border-cream-200 shadow-[0_-4px_20px_rgba(6,78,59,0.08)]">
+    <nav aria-label="Navigasi Utama Aplikasi" class="max-w-5xl mx-auto px-2 sm:px-6 h-[68px] sm:h-[72px] grid grid-cols-3 items-center">
+
+      <!-- 1. Dashboard -->
+      <a href="index.html"
+         class="group flex flex-col items-center justify-center gap-1 py-2 px-2 rounded-2xl text-slate-500 hover:text-emeraldbrand-700 hover:bg-emeraldbrand-50/70 transition-all">
+        <svg class="w-5 h-5 sm:w-6 sm:h-6 transition-transform group-hover:-translate-y-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+        </svg>
+        <span class="text-[11px] sm:text-xs font-semibold">Dashboard</span>
+      </a>
+
+      <!-- 2. Materi (STATUS AKTIF / HIGHLIGHT) -->
+      <a href="materi2.html"
+         aria-current="page"
+         class="relative flex flex-col items-center justify-center gap-1 py-2 px-2 rounded-2xl text-emeraldbrand-800 bg-emeraldbrand-50 font-bold transition-all">
+        <span class="absolute top-0 left-1/2 -translate-x-1/2 w-11 h-1 rounded-b-full bg-emeraldbrand-700"></span>
+        <svg class="w-5 h-5 sm:w-6 sm:h-6 text-emeraldbrand-700" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+        </svg>
+        <span class="text-[11px] sm:text-xs font-extrabold">Materi</span>
+      </a>
+
+      <!-- 3. Profil Pengembang -->
+      <a href="profil.html"
+         class="group flex flex-col items-center justify-center gap-1 py-2 px-2 rounded-2xl text-slate-500 hover:text-emeraldbrand-700 hover:bg-emeraldbrand-50/70 transition-all">
+        <svg class="w-5 h-5 sm:w-6 sm:h-6 transition-transform group-hover:-translate-y-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+        </svg>
+        <span class="text-[11px] sm:text-xs font-semibold text-center leading-tight">Profil Pengembang</span>
+      </a>
+
+    </nav>
+  </footer>
+
+  <!-- ==================== JAVASCRIPT TERSTRUKTUR ==================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* =====================================================================
+         1. KONFIGURASI DATA MUFRODAT MATERI 2 (YAUMIYYATUNA) & PATH FILE LOKAL
+         ===================================================================== */
+      const MUFRODAT_DATA = [
+        {
+          no: 1,
+          badge: 'Aktivitas Pagi',
+          arab: 'أَسْتَيْقِظُ',
+          latin: 'Astaiqiẓu',
+          arti: 'Saya bangun',
+          audio: 'Audio/bangun.mpeg',
+          // Urutan percobaan gambar: sesuai spesifikasi (gambar/jbangun.png), lalu alternatif huruf kapital/nama file
+          images: ['gambar/jbangun.png', 'Gambar/jbangun.png', 'gambar/bangun.png', 'Gambar/bangun.png'],
+          fallbackIcon: 'bangun'
+        },
+        {
+          no: 2,
+          badge: 'Kebersihan',
+          arab: 'أَسْتَحِمُ',
+          latin: 'Astaḥimmu',
+          arti: 'Saya mandi',
+          audio: 'Audio/mandi.mpeg',
+          images: ['gambar/mandi.png', 'Gambar/mandi.png'],
+          fallbackIcon: 'mandi'
+        },
+        {
+          no: 3,
+          badge: 'Kebersihan',
+          arab: 'أُنظِفُ',
+          latin: 'Unaẓẓifu',
+          arti: 'Saya membersihkan',
+          audio: 'Audio/membersihkan.mpeg',
+          images: ['gambar/membersihkan.png', 'Gambar/membersihkan.png'],
+          fallbackIcon: 'membersihkan'
+        },
+        {
+          no: 4,
+          badge: 'Persiapan',
+          arab: 'أُجَفِّفُ',
+          latin: 'Ujaffifu',
+          arti: 'Saya mengeringkan',
+          audio: 'Audio/mengeringkan.mpeg',
+          images: ['gambar/mengeringkan.png', 'Gambar/mengeringkan.png'],
+          fallbackIcon: 'mengeringkan'
+        },
+        {
+          no: 5,
+          badge: 'Persiapan',
+          arab: 'أَرْتَدَي',
+          latin: 'Artadī',
+          arti: 'Saya memakai',
+          audio: 'Audio/memakai.mpeg',
+          images: ['gambar/memakai.png', 'Gambar/memakai.png'],
+          fallbackIcon: 'memakai'
+        },
+        {
+          no: 6,
+          badge: 'Aktivitas Harian',
+          arab: 'أَذْهَبُ',
+          latin: 'Adzhabu',
+          arti: 'Saya pergi',
+          audio: 'Audio/pergi.mpeg',
+          images: ['gambar/pergi.png', 'Gambar/pergi.png'],
+          fallbackIcon: 'pergi'
+        },
+        {
+          no: 7,
+          badge: 'Aktivitas Pagi',
+          arab: 'أَتَنَاوَلُ الفُطُوْرِ',
+          latin: 'Atanāwalul fuṭūr',
+          arti: 'Saya sarapan',
+          audio: 'Audio/sarapan.mpeg',
+          images: ['gambar/sarapan.png', 'Gambar/sarapan.png'],
+          fallbackIcon: 'sarapan'
+        }
+      ];
+
+      /* =====================================================================
+         2. KONFIGURASI DATA 5 TEKS QIRA'AH & AUDIO LOKAL (Audio/teks 1..5.mpeg)
+         ===================================================================== */
+      const QIRAAH_LIST = [
+        {
+          id: 1,
+          tabLabel: 'Teks 1',
+          title: 'Bangun Pagi & Bersiap ke Sekolah',
+          timeInfo: 'Waktu: 04.30 Pagi',
+          audioPath: 'Audio/teks 1.mpeg',
+          paragraphsWithHarakat: [
+            'عَادَةً أستَيْقِظُ مُبَشِّرًا جِدًّا فِي الصَّبَاحِ، حَوَالَي السَّاعَةِ الرَّابِعَةِ وَالنِّصْفِ، أَسْتَيْقِظُ عَلَى الْفَوْرِ وَأَذْهَبُ إِلَى الْحَمَّامِ، أَبْدَأُ بِأَخْذِ دُشٍ، وَتَنْظِيْفِ أَسْنَانِي، وَتَجْفِيْفِ شَعْرِي مُسْتَخْدِمًا مُجَفَفَ الشَّعْرِ وأَمْشُطُ شَعْرِي بِمُشْطِ الشَّعْرِ ثُمَّ أَعُوْدُ إِلَى غُرْفَتِي وَأَرْتَدِي مَلَابِسَ الْمَدْرَسَةِ'
+          ],
+          paragraphsWithoutHarakat: [
+            'عادة أستيقظ مبشرا جدا في الصباح، حوالي الساعة الرابعة والنصف، أستيقظ على الفور وأذهب إلى الحمام، أبدأ بأخذ دش، وتنظيف أسناني، وتجفيف شعري مستخدما مجفف الشعر وأمشط شعري بمشط الشعر ثم أعود إلى غرفتي وأرتدي ملابس المدرسة'
+          ],
+          translation: [
+            'Biasanya aku bangun sangat pagi, sekitar pukul empat lebih setengah (04.30). Aku segera bangun dan pergi ke kamar mandi. Aku mulai dengan mandi (shower), membersihkan gigiku, mengeringkan rambutku menggunakan pengering rambut (hair dryer), dan menyisir rambutku dengan sisir rambut. Kemudian aku kembali ke kamarku dan memakai seragam sekolah.'
+          ]
+        },
+        {
+          id: 2,
+          tabLabel: 'Teks 2',
+          title: 'Sarapan & Berangkat ke Sekolah',
+          timeInfo: 'Waktu: 06.45 – 07.30 Pagi',
+          audioPath: 'Audio/teks 2.mpeg',
+          paragraphsWithHarakat: [
+            'أَتَنَاوَلُ فَطُوْرِي مَعَ أَبِي وَأُمِّي وَإِخْوَتِي، ثُمَّ أُوَدِّعُهُمْ وأَذْهَبُ إِلَى مَوْقِفِ الْحَافِلَاتِ، نَعْتَادُ الرُّكُوبَ مَعَ أَصْدِقَائِي كُلَّ يَوْمٍ أَصِلُ إِلَى الْمَدْرَسَة فِي السَّاعَةِ السَّابِعَةِ إِلَّا رُبُعًا. يَرِنُ جَرَسُ الدُّخُولِ لِلْمَدْرَسَةِ فِي تَمَامِ السَّاعَةِ السَّابِعَةِ وَيَبْدَأُ يَوْمِي الدِّرَاسِي فِي السَّابِعَةِ وَالنِّصْفِ صَبَاحًا؛ لِذَلِكَ يَجِبُ أَنْ أَكُونَ دَاخِلَ الفَصْلِ فِي تِلْكَ السَّاعَةِ، هَذَا مُهِمَّ جِدًّا فِي بَرْنَا مَجِي اليَوْمِي لِذَلِكَ أُحُثُ نَفْسِي دَائِمًا: لَا تَتَأَخَّرْ.'
+          ],
+          paragraphsWithoutHarakat: [
+            'أتناول فطوري مع أبي وأمي وإخوتي، ثم أودعهم وأذهب إلى موقف الحافلات، نعتاد الركوب مع أصدقائي كل يوم أصل إلى المدرسة في الساعة السابعة إلا ربعا. يرن جرس الدخول للمدرسة في تمام الساعة السابعة ويبدأ يومي الدراسي في السابعة والنصف صباحا؛ لذلك يجب أن أكون داخل الفصل في تلك الساعة، هذا مهم جدا في برنا مجي اليومي لذلك أحث نفسي دائما: لا تتأخر.'
+          ],
+          translation: [
+            'Aku sarapan bersama ayah, ibu, dan saudara-saudaraku, kemudian aku berpamitan kepada mereka dan pergi ke halte bus. Kami terbiasa naik bus bersama teman-temanku setiap hari. Aku tiba di sekolah pada pukul tujuh kurang seperempat (06.45). Bel masuk sekolah berbunyi tepat pada pukul tujuh (07.00) dan hari belajarku dimulai pada pukul tujuh lebih setengah (07.30) pagi; oleh karena itu aku harus berada di dalam kelas pada jam tersebut. Hal ini sangat penting dalam jadwal harianku, maka aku selalu mengingatkan diriku sendiri: jangan terlambat.'
+          ]
+        },
+        {
+          id: 3,
+          tabLabel: 'Teks 3',
+          title: 'Pulang Sekolah & Mengulang Pelajaran',
+          timeInfo: 'Waktu: Siang Hari',
+          audioPath: 'Audio/teks 3.mpeg',
+          paragraphsWithHarakat: [
+            'بَعْدَ انْتِهَائِي مِنْ يَوْمِي الدِّرَاسِي، أَتَوَجَّهُ أَنَا وَصَدِيقِي إِلَى الْحَافِلَةِ وَنَتَوَجَّهُ إِلَى مَنَازِلِنَا مُوَدِّعِيْنَ بَعْضُنَا بَعْضًا بِمُجَرَّدِ وُصُولِي الْمَنْزِلَ، أَقُوْمُ بِمُرَاجَعَةِ الدُّرُوسَ وَأَعْمَلُ فُرُوضِي الْيَوْمِيَّةِ؛ وَذَلِكَ لِتَثْبِيْتِ الْمَعْلُوْمَاتِ جَيِّدًا، ثُمَّ أَرْتَاحُ لِمُدَّةِ سَاعَةٍ إِلَى حِينٍ أَنْ تُوْقِظَنِي أُمِّي لِتَنَاوُلِ وَجَبَةِ الْغَدَاءِ.'
+          ],
+          paragraphsWithoutHarakat: [
+            'بعد انتهائي من يومي الدراسي، أتوجه أنا وصديقي إلى الحافلة ونتوجه إلى منازلنا مودعين بعضنا بعضا بمجرد وصولي المنزل، أقوم بمراجعة الدروس وأعمل فروضي اليومية؛ وذلك لتثبيت المعلومات جيدا، ثم أرتاح لمدة ساعة إلى حين أن توقظني أمي لتناول وجبة الغداء.'
+          ],
+          translation: [
+            'Setelah menyelesaikan hari belajarku, aku dan temanku menuju ke bus dan pulang ke rumah masing-masing sambil saling berpamitan. Begitu tiba di rumah, aku mengulang pelajaran dan mengerjakan tugas-tugas harianku; hal itu untuk memantapkan pemahaman materi dengan baik. Kemudian aku beristirahat selama satu jam sampai ibuku membangunkanku untuk makan siang.'
+          ]
+        },
+        {
+          id: 4,
+          tabLabel: 'Teks 4',
+          title: 'Latihan Sepak Bola di Sore Hari',
+          timeInfo: 'Waktu: 15.30 Sore',
+          audioPath: 'Audio/teks 4.mpeg',
+          paragraphsWithHarakat: [
+            'في السَّاعَةِ الثَّالِثَةِ وَالنِّصْفِ مَسَاءً، أُغَادِرُ الْمَنْزِلَ وَأَذْهَبُ إِلَى النَّادِي، فَأَنَا عَضْوٌ فِي فَرِيْقِ كُرَةِ الْقَدَمِ، وَهِيَ اللُّعْبَةُ الْمُفَضَّلَةُ لَدَيَّ؛ وَلِذَلِكَ أَتَدَرَّبُ لِمُدَّةِ سَاعَتَيْنِ يَوْمِيًّا، أَنَا أُطِيعُ أَوَامِرَ الْمُدَرِّبِ، وَأُحِبُّ التَّعَاوُنَ مَعَ بَاقِي أَعْضَاءِ الْفَرِيقِ، فَرِيْقُنَا يُحَقِّقُ نَتَائِجَ جَيِّدَةً، فَقَدْ فُزْنَا فِي مُسَابَقَةِ الْمَدَارِسِ وَحَصَلْنَا عَلَى الْكَأْسِ، وَاحْتَفَلْنَا بِهَذَا الفَوْز.'
+          ],
+          paragraphsWithoutHarakat: [
+            'في الساعة الثالثة والنصف مساء، أغادر المنزل وأذهب إلى النادي، فأنا عضو في فريق كرة القدم، وهي اللعبة المفضلة لدي؛ ولذلك أتدرب لمدة ساعتين يوميا، أنا أطيع أوامر المدرب، وأحب التعاون مع باقي أعضاء الفريق، فريقنا يحقق نتائج جيدة، فقد فزنا في مسابقة المدارس وحصلنا على الكأس، واحتفلنا بهذا الفوز.'
+          ],
+          translation: [
+            'Pada pukul tiga lebih setengah sore (15.30), aku meninggalkan rumah dan pergi ke klub olahraga. Aku adalah anggota tim sepak bola, dan itu adalah permainan favoritku; oleh karena itu aku berlatih selama dua jam setiap hari. Aku mematuhi instruksi pelatih dan suka bekerja sama dengan anggota tim lainnya. Tim kami meraih hasil yang baik; kami telah menang dalam perlombaan antarsekolah, mendapatkan piala, dan merayakan kemenangan ini.'
+          ]
+        },
+        {
+          id: 5,
+          tabLabel: 'Teks 5',
+          title: 'Makan Malam, Persiapan & Waktu Tidur',
+          timeInfo: 'Waktu: 20.00 – 21.00 Malam',
+          audioPath: 'Audio/teks 5.mpeg',
+          paragraphsWithHarakat: [
+            'وَفِي السَّاعَةِ الثَّامِنَةِ، أَتَنَاوَلُ الْعَشَاءَ مَعَ أُسْرَتِي فِي غُرْفَةِ الْمَعِيْشَةِ، وَنَتَحَدَّثُ عَنْ أَحْدَاثِ الْيَوْمِ أَوْ مُشَاهَدَةِ التَّلِفِزْبُوْنَ لِفَتْرَةٍ مِنَ الْوَقْتِ.',
+            'وَفِي السَّاعَةِ التَّاسِعَةِ، أَحْرِصُ عَلَى أَنْ أُعِدَّ حَقِيْبَتِي وَ مَلابِسِي الَّتِي سَوْفَ أَرْتَدِيْهَا فِي الصَّبَاحِ الْبَاكِرِ. أَقُولُ لَيْلَةً سَعِيدَةً لِوَالِدَيَّ وَأُخْتِي، ثُمَّ أَذْهَبُ إِلَى غُرْفَتِي وَأَضَعُ رَأْسِي عَلَى الْوِسَادَةِ وَأَنَامُ.',
+            'وَعَادَةً مَا أُشَاهِدُ التِلْفَازَ مُسْتَلْقِيًّا لِفَتْرَةٍ مِنَ الْوَقْتِ، وَعِنْدَمَا أَبْدَأُ فِي النَّوْمِ، أُطْفِئُ التلفزيون وأطفئ النُّوْرَ وَلَا أَنْسَى أَنْ أَقْرَأَ دُعَاءَ النَّوْمِ.'
+          ],
+          paragraphsWithoutHarakat: [
+            'وفي الساعة الثامنة، أتناول العشاء مع أسرتي في غرفة المعيشة، ونتحدث عن أحداث اليوم أو مشاهدة التلفزبون لفترة من الوقت.',
+            'وفي الساعة التاسعة، أحرص على أن أعد حقيبتي و ملابسي التي سوف أرتديها في الصباح الباكر. أقول ليلة سعيدة لوالدي وأختي، ثم أذهب إلى غرفتي وأضع رأسي على الوسادة وأنام.',
+            'وعادة ما أشاهد التلفاز مستلقيا لفترة من الوقت، وعندما أبدأ في النوم، أطفئ التلفزيون وأطفئ النور ولا أنسى أن أقرأ دعاء النوم.'
+          ],
+          translation: [
+            'Pada pukul delapan malam (20.00), aku makan malam bersama keluargaku di ruang keluarga, dan kami berbincang tentang kejadian hari ini atau menonton televisi untuk beberapa waktu.',
+            'Pada pukul sembilan malam (21.00), aku memastikan untuk menyiapkan tas dan pakaian yang akan kupakai di pagi hari. Aku mengucapkan selamat malam kepada kedua orang tuaku dan saudariku, lalu aku pergi ke kamarku, meletakkan kepalaku di atas bantal, dan tidur.',
+            'Biasanya aku menonton televisi sambil berbaring sejenak, dan ketika mulai tidur, aku mematikan televisi serta mematikan lampu, dan tidak lupa membaca doa sebelum tidur.'
+          ]
+        }
+      ];
+
+      /* =====================================================================
+         3. STATE APLIKASI & REFERENSI ELEMEN DOM
+         ===================================================================== */
+      let isHafalanMode = false;
+      const revealedCards = new Set();
+
+      // State Qira'ah aktif
+      let activeQiraahIndex = 0;
+      let isWithHarakat = true;
+      let currentPlaybackRate = 1;
+
+      // State Audio Kartu Mufrodat (hanya 1 audio berbunyi dalam 1 waktu)
+      const cardAudioPlayer = new Audio();
+      let activeCardNo = null;
+      let activeCardAudioPath = '';
+
+      // Timer untuk Toast Notifikasi
+      let toastTimer = null;
+
+      // Elemen DOM Mufrodat
+      const containerEl = document.getElementById('mufrodat-container');
+      const btnHafalan = document.getElementById('btn-hafalan');
+      const labelHafalan = document.getElementById('label-hafalan');
+      const iconHafalanOff = document.getElementById('icon-hafalan-off');
+      const iconHafalanOn = document.getElementById('icon-hafalan-on');
+      const bannerHafalan = document.getElementById('banner-hafalan');
+      const btnResetIntip = document.getElementById('btn-reset-intip');
+
+      // Elemen DOM Toast
+      const toastContainer = document.getElementById('toast-container');
+      const toastMessage = document.getElementById('toast-message');
+      const toastClose = document.getElementById('toast-close');
+
+      // Elemen DOM Qira'ah
+      const qiraahTabsEl = document.getElementById('qiraah-tabs');
+      const qiraahStepBadge = document.getElementById('qiraah-step-badge');
+      const qiraahActiveTitle = document.getElementById('qiraah-active-title');
+      const qiraahActiveTime = document.getElementById('qiraah-active-time');
+      const qiraahAudioFilename = document.getElementById('qiraah-audio-filename');
+      const qiraahSubtitleTag = document.getElementById('qiraah-subtitle-tag');
+
+      const qiraahAudio = document.getElementById('qiraah-audio');
+      const qiraahPlayBtn = document.getElementById('qiraah-play-btn');
+      const qiraahIconPlay = document.getElementById('qiraah-icon-play');
+      const qiraahIconPause = document.getElementById('qiraah-icon-pause');
+      const qiraahSlider = document.getElementById('qiraah-slider');
+      const qiraahCurrentTime = document.getElementById('qiraah-current-time');
+      const qiraahDuration = document.getElementById('qiraah-duration');
+      const qiraahStatusText = document.getElementById('qiraah-status-text');
+      const qiraahStatusTextMobile = document.getElementById('qiraah-status-text-mobile');
+      const qiraahAudioLabel = document.getElementById('qiraah-audio-label');
+      const qiraahAudioLabelMobile = document.getElementById('qiraah-audio-label-mobile');
+      const speedButtons = document.querySelectorAll('.speed-btn');
+
+      const btnModeHarakat = document.getElementById('btn-mode-harakat');
+      const btnModeTanpa = document.getElementById('btn-mode-tanpa');
+      const badgeQiraahMode = document.getElementById('badge-qiraah-mode');
+      const qiraahTextDisplay = document.getElementById('qiraah-text-display');
+
+      const btnTerjemahan = document.getElementById('btn-terjemahan');
+      const labelTerjemahan = document.getElementById('label-terjemahan');
+      const boxTerjemahan = document.getElementById('box-terjemahan');
+      const terjemahanBadge = document.getElementById('terjemahan-badge');
+      const terjemahanContent = document.getElementById('terjemahan-content');
+
+      const btnPrevTeks = document.getElementById('btn-prev-teks');
+      const btnNextTeks = document.getElementById('btn-next-teks');
+
+      /* =====================================================================
+         4. SISTEM NOTIFIKASI TOAST RAMAH
+         ===================================================================== */
+      function showToast(message) {
+        if (toastTimer) clearTimeout(toastTimer);
+        toastMessage.textContent = message;
+        toastContainer.classList.remove('opacity-0', '-translate-y-4');
+        toastContainer.classList.add('opacity-100', 'translate-y-0');
+        toastTimer = setTimeout(hideToast, 4200);
+      }
+
+      function hideToast() {
+        toastContainer.classList.remove('opacity-100', 'translate-y-0');
+        toastContainer.classList.add('opacity-0', '-translate-y-4');
+      }
+
+      toastClose.addEventListener('click', hideToast);
+
+      /* =====================================================================
+         5. GENERATOR SVG FALLBACK ESTETIK (JIKA GAMBAR PNG LOKAL BELUM ADA)
+         ===================================================================== */
+      function getFallbackSVG(iconType) {
+        const svgs = {
+          bangun: `
+            <svg class="w-20 h-20" viewBox="0 0 64 64" fill="none" aria-label="Ilustrasi Bangun Tidur">
+              <rect width="64" height="64" rx="18" fill="#fef3c7" />
+              <circle cx="32" cy="34" r="16" fill="#ffffff" stroke="#047857" stroke-width="2.5" />
+              <path d="M16 19l5-4M48 19l-5-4" stroke="#d97706" stroke-width="3" stroke-linecap="round" />
+              <path d="M32 34v-8M32 34l6 4" stroke="#047857" stroke-width="2.5" stroke-linecap="round" />
+              <path d="M22 48l-3 4M42 48l3 4" stroke="#047857" stroke-width="2.5" stroke-linecap="round" />
+              <circle cx="32" cy="34" r="2.2" fill="#d97706" />
+            </svg>
+          `,
+          mandi: `
+            <svg class="w-20 h-20" viewBox="0 0 64 64" fill="none" aria-label="Ilustrasi Mandi">
+              <rect width="64" height="64" rx="18" fill="#e0f2fe" />
+              <path d="M20 48V24a12 12 0 0 1 22-6" stroke="#047857" stroke-width="3" stroke-linecap="round" />
+              <path d="M36 22h12l-2-5h-8l-2 5z" fill="#047857" />
+              <path d="M38 28l-1 5M42 29v6M46 28l1 5M39 39l-1 5M44 40l1 5" stroke="#0284c7" stroke-width="2.2" stroke-linecap="round" />
+            </svg>
+          `,
+          membersihkan: `
+            <svg class="w-20 h-20" viewBox="0 0 64 64" fill="none" aria-label="Ilustrasi Membersihkan">
+              <rect width="64" height="64" rx="18" fill="#ecfdf5" />
+              <path d="M16 44l28-24" stroke="#047857" stroke-width="4" stroke-linecap="round" />
+              <rect x="38" y="13" width="12" height="7" rx="2.5" transform="rotate(-40 38 13)" fill="#fbbf24" stroke="#d97706" stroke-width="1.8" />
+              <path d="M22 20l1.5 3.5L27 25l-3.5 1.5L22 30l-1.5-3.5L17 25l3.5-1.5L22 20z" fill="#059669" />
+              <circle cx="46" cy="40" r="3" fill="#34d399" />
+              <circle cx="38" cy="46" r="2" fill="#fbbf24" />
+            </svg>
+          `,
+          mengeringkan: `
+            <svg class="w-20 h-20" viewBox="0 0 64 64" fill="none" aria-label="Ilustrasi Mengeringkan">
+              <rect width="64" height="64" rx="18" fill="#ffedd5" />
+              <path d="M18 24h18a8 8 0 0 1 0 16H18l-4-3v-10l4-3z" fill="#047857" />
+              <path d="M30 40l-4 12h7l3-12" fill="#065f46" />
+              <path d="M46 25c3 0 5-1.5 6-3M46 32h8M46 39c3 0 5 1.5 6 3" stroke="#d97706" stroke-width="2.4" stroke-linecap="round" />
+              <circle cx="34" cy="32" r="3.5" fill="#fef3c7" />
+            </svg>
+          `,
+          memakai: `
+            <svg class="w-20 h-20" viewBox="0 0 64 64" fill="none" aria-label="Ilustrasi Memakai Baju">
+              <rect width="64" height="64" rx="18" fill="#ecfdf5" />
+              <path d="M22 18l-10 8 5 7 5-4v20h20V29l5 4 5-7-10-8-6 4h-8l-6-4z" fill="#ffffff" stroke="#047857" stroke-width="2.4" stroke-linejoin="round" />
+              <path d="M27 18l5 6 5-6" stroke="#d97706" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+              <circle cx="32" cy="32" r="1.6" fill="#047857" />
+              <circle cx="32" cy="39" r="1.6" fill="#047857" />
+            </svg>
+          `,
+          pergi: `
+            <svg class="w-20 h-20" viewBox="0 0 64 64" fill="none" aria-label="Ilustrasi Pergi">
+              <rect width="64" height="64" rx="18" fill="#fef3c7" />
+              <circle cx="34" cy="17" r="4.5" fill="#047857" />
+              <path d="M32 24l-4 12 8 6 2 10M28 36l-8 14M22 30l10-4 8 6" stroke="#047857" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M14 53h36" stroke="#d97706" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="4 4" />
+            </svg>
+          `,
+          sarapan: `
+            <svg class="w-20 h-20" viewBox="0 0 64 64" fill="none" aria-label="Ilustrasi Sarapan">
+              <rect width="64" height="64" rx="18" fill="#fffbeb" />
+              <circle cx="32" cy="35" r="15" fill="#ffffff" stroke="#047857" stroke-width="2.5" />
+              <circle cx="32" cy="35" r="10" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5" />
+              <path d="M11 22v26M11 22v7M8.5 22v7M13.5 22v7" stroke="#047857" stroke-width="2" stroke-linecap="round" />
+              <path d="M53 23v25" stroke="#047857" stroke-width="2.2" stroke-linecap="round" />
+              <ellipse cx="53" cy="26" rx="2.8" ry="4.5" fill="#047857" />
+            </svg>
+          `
+        };
+        return svgs[iconType] || svgs.bangun;
+      }
+
+      /* =====================================================================
+         6. HANDLER FALLBACK GAMBAR BERANTAI (gambar/ -> Gambar/ -> SVG)
+         ===================================================================== */
+      window.handleMufrodatImgError = function (imgEl) {
+        try {
+          const cardNo = Number(imgEl.getAttribute('data-img-no'));
+          const item = MUFRODAT_DATA.find(function (d) { return d.no === cardNo; });
+          const nextIdx = Number(imgEl.getAttribute('data-img-idx') || '0') + 1;
+
+          // Coba path alternatif berikutnya jika tersedia
+          if (item && item.images && nextIdx < item.images.length) {
+            imgEl.setAttribute('data-img-idx', String(nextIdx));
+            imgEl.src = encodeURI(item.images[nextIdx]);
+            return;
+          }
+
+          // Jika seluruh path gambar lokal belum tersedia, tampilkan SVG estetik
+          imgEl.onerror = null;
+          imgEl.classList.add('hidden');
+          const fallbackBox = imgEl.nextElementSibling;
+          if (fallbackBox) {
+            fallbackBox.classList.remove('hidden');
+            fallbackBox.classList.add('flex');
+          }
+        } catch (err) {
+          console.error('Kesalahan fallback gambar:', err);
+        }
+      };
+
+      /* =====================================================================
+         7. PENGELOLAAN AUDIO TERPUSAT (HANYA 1 AUDIO BERBUNYI DALAM 1 WAKTU)
+         ===================================================================== */
+      function stopCardAudio() {
+        cardAudioPlayer.pause();
+        cardAudioPlayer.currentTime = 0;
+        activeCardNo = null;
+        activeCardAudioPath = '';
+        updateAllCardAudioButtons();
+      }
+
+      function stopQiraahAudio() {
+        if (!qiraahAudio.paused) {
+          qiraahAudio.pause();
+        }
+        updateQiraahPlayUI(false);
+      }
+
+      function updateAllCardAudioButtons() {
+        const audioBtns = containerEl.querySelectorAll('.card-audio-btn');
+        audioBtns.forEach(function (btn) {
+          const cardNo = Number(btn.getAttribute('data-audio-no'));
+          const isPlaying = (cardNo === activeCardNo && !cardAudioPlayer.paused);
+
+          const iconSpeaker = btn.querySelector('.icon-speaker');
+          const iconWave = btn.querySelector('.icon-wave');
+          const labelSpan = btn.querySelector('.audio-btn-label');
+
+          if (isPlaying) {
+            btn.classList.remove('bg-emeraldbrand-50', 'text-emeraldbrand-700', 'border-emeraldbrand-200', 'hover:bg-emeraldbrand-100');
+            btn.classList.add('bg-goldsoft-600', 'text-white', 'border-goldsoft-600', 'shadow-sm');
+            btn.setAttribute('aria-pressed', 'true');
+            if (iconSpeaker) iconSpeaker.classList.add('hidden');
+            if (iconWave) iconWave.classList.remove('hidden');
+            if (labelSpan) labelSpan.textContent = 'Jeda';
+          } else {
+            btn.classList.remove('bg-goldsoft-600', 'text-white', 'border-goldsoft-600', 'shadow-sm');
+            btn.classList.add('bg-emeraldbrand-50', 'text-emeraldbrand-700', 'border-emeraldbrand-200', 'hover:bg-emeraldbrand-100');
+            btn.setAttribute('aria-pressed', 'false');
+            if (iconSpeaker) iconSpeaker.classList.remove('hidden');
+            if (iconWave) iconWave.classList.add('hidden');
+            if (labelSpan) labelSpan.textContent = 'Dengar';
+          }
+        });
+      }
+
+      function toggleCardAudio(item) {
+        try {
+          if (activeCardNo === item.no && !cardAudioPlayer.paused) {
+            stopCardAudio();
+            return;
+          }
+
+          // Hentikan audio Qira'ah jika sedang berjalan
+          stopQiraahAudio();
+
+          activeCardNo = item.no;
+          activeCardAudioPath = item.audio;
+          cardAudioPlayer.src = encodeURI(item.audio);
+          cardAudioPlayer.load();
+
+          const playPromise = cardAudioPlayer.play();
+          updateAllCardAudioButtons();
+
+          if (playPromise !== undefined) {
+            playPromise
+              .then(function () {
+                updateAllCardAudioButtons();
+              })
+              .catch(function (err) {
+                if (err && err.name === 'AbortError') return;
+                const missingPath = item.audio;
+                stopCardAudio();
+                showToast('File "' + missingPath + '" tidak ditemukan di folder lokal.');
+              });
+          }
+        } catch (err) {
+          stopCardAudio();
+          showToast('File "' + item.audio + '" tidak ditemukan di folder lokal.');
+        }
+      }
+
+      cardAudioPlayer.addEventListener('ended', function () {
+        activeCardNo = null;
+        activeCardAudioPath = '';
+        updateAllCardAudioButtons();
+      });
+
+      cardAudioPlayer.addEventListener('error', function () {
+        if (activeCardAudioPath) {
+          const failedPath = activeCardAudioPath;
+          stopCardAudio();
+          showToast('File "' + failedPath + '" tidak ditemukan di folder lokal.');
+        }
+      });
+
+      /* =====================================================================
+         8. RENDER KARTU MUFRODAT
+         ===================================================================== */
+      function createCardHTML(item) {
+        const isHidden = isHafalanMode && !revealedCards.has(item.no);
+        const blurClass = isHidden ? 'hafalan-blurred' : 'hafalan-revealed';
+        const isPlaying = (activeCardNo === item.no && !cardAudioPlayer.paused);
+
+        const cardInteractiveClass = isHafalanMode
+          ? 'cursor-pointer hover:border-goldsoft-500 active:scale-[0.99]'
+          : 'hover:border-emeraldbrand-600/50';
+
+        const hintHTML = isHafalanMode
+          ? `<div class="mt-2.5 text-center">
+               <span class="inline-flex items-center gap-1 text-[11px] font-bold px-2.5 py-0.5 rounded-full border ${isHidden ? 'text-amber-800 bg-amber-50 border-amber-200' : 'text-emeraldbrand-800 bg-emeraldbrand-50 border-emeraldbrand-200'}">
+                 ${isHidden ? 'Ketuk kartu untuk intip arti' : 'Terbuka • Ketuk untuk tutup'}
+               </span>
+             </div>`
+          : '';
+
+        return `
+          <div class="mufrodat-card animate-fade-up flex flex-col bg-white rounded-2xl border border-cream-200 shadow-sm hover:shadow-md transition-all overflow-hidden ${cardInteractiveClass}"
+               data-card-no="${item.no}"
+               role="${isHafalanMode ? 'button' : 'article'}"
+               tabindex="${isHafalanMode ? '0' : '-1'}"
+               aria-label="Mufrodat nomor ${item.no}: ${item.arti}">
+
+            <!-- Baris Atas Kartu: Nomor Urut, Badge & Tombol Audio -->
+            <div class="flex items-center justify-between gap-2 px-4 pt-3.5 pb-2">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="inline-flex items-center justify-center min-w-[26px] h-[26px] px-1.5 rounded-lg text-xs font-extrabold bg-emeraldbrand-700 text-white shadow-xs">
+                  ${item.no}
+                </span>
+                <span class="truncate px-2.5 py-0.5 rounded-full text-[11px] font-bold border bg-emeraldbrand-50 text-emeraldbrand-800 border-emeraldbrand-200">
+                  ${item.badge}
+                </span>
+              </div>
+
+              <!-- Tombol Audio Kartu -->
+              <button type="button"
+                      class="card-audio-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold border transition-all active:scale-95 cursor-pointer shrink-0 ${isPlaying ? 'bg-goldsoft-600 text-white border-goldsoft-600 shadow-sm' : 'bg-emeraldbrand-50 text-emeraldbrand-700 border-emeraldbrand-200 hover:bg-emeraldbrand-100'}"
+                      data-audio-no="${item.no}"
+                      aria-label="Putar audio ${item.arti}"
+                      aria-pressed="${isPlaying ? 'true' : 'false'}">
+                <!-- Ikon Speaker -->
+                <svg class="icon-speaker w-4 h-4 ${isPlaying ? 'hidden' : ''}" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+                </svg>
+                <!-- Ikon Gelombang Audio -->
+                <span class="icon-wave flex items-end gap-[2px] h-3.5 w-4 justify-center ${isPlaying ? '' : 'hidden'}" aria-hidden="true">
+                  <span class="eq-bar w-[3px] h-3.5 bg-white rounded-full"></span>
+                  <span class="eq-bar w-[3px] h-3.5 bg-white rounded-full"></span>
+                  <span class="eq-bar w-[3px] h-3.5 bg-white rounded-full"></span>
+                </span>
+                <span class="audio-btn-label">${isPlaying ? 'Jeda' : 'Dengar'}</span>
+              </button>
+            </div>
+
+            <!-- Kotak Gambar dari Folder gambar/ dengan Fallback SVG Estetik -->
+            <div class="mx-4 mt-1 mb-3 h-[124px] rounded-xl bg-cream-100/85 border border-cream-200/80 flex items-center justify-center p-2.5 overflow-hidden relative">
+              <img src="${encodeURI(item.images[0])}"
+                   data-img-no="${item.no}"
+                   data-img-idx="0"
+                   alt="Ilustrasi ${item.arti}"
+                   loading="lazy"
+                   onerror="window.handleMufrodatImgError(this)"
+                   class="w-full h-full object-contain transition-transform duration-300" />
+              <div class="hidden w-full h-full items-center justify-center">
+                ${getFallbackSVG(item.fallbackIcon)}
+              </div>
+            </div>
+
+            <!-- Konten Teks: Arab (Traditional Arabic 18pt), Latin, dan Arti -->
+            <div class="px-4 pb-4 flex-1 flex flex-col justify-between text-center">
+              <div class="arabic-text font-bold text-slate-900 break-words px-1" dir="rtl" lang="ar">
+                ${item.arab}
+              </div>
+
+              <div class="mt-2 pt-2.5 border-t border-dashed border-slate-200/90 ${blurClass}">
+                <p class="text-xs sm:text-[13px] italic font-semibold text-emeraldbrand-700 leading-snug">
+                  ${item.latin}
+                </p>
+                <p class="text-sm sm:text-base font-extrabold text-slate-800 mt-0.5 leading-snug">
+                  ${item.arti}
+                </p>
+              </div>
+
+              ${hintHTML}
+            </div>
+          </div>
+        `;
+      }
+
+      function renderMufrodat() {
+        try {
+          containerEl.innerHTML = MUFRODAT_DATA.map(createCardHTML).join('');
+        } catch (err) {
+          console.error('Gagal merender kartu mufrodat:', err);
+          containerEl.innerHTML = '<p class="text-sm text-red-700 bg-red-50 p-4 rounded-xl border border-red-200 col-span-full">Terjadi kendala saat menampilkan kartu mufrodat. Silakan muat ulang halaman.</p>';
+        }
+      }
+
+      /* =====================================================================
+         9. EVENT MODE HAFALAN & INTERAKSI KARTU MUFRODAT
+         ===================================================================== */
+      function updateHafalanUI() {
+        btnHafalan.setAttribute('aria-pressed', String(isHafalanMode));
+        if (isHafalanMode) {
+          btnHafalan.className = 'inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold border border-goldsoft-600 bg-goldsoft-600 text-white hover:bg-amber-700 active:scale-[0.98] transition-all shadow-sm cursor-pointer shrink-0';
+          labelHafalan.textContent = 'Mode Hafalan Aktif';
+          iconHafalanOff.classList.add('hidden');
+          iconHafalanOn.classList.remove('hidden');
+          bannerHafalan.classList.remove('hidden');
+        } else {
+          btnHafalan.className = 'inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold border border-amber-300 bg-amber-50 text-amber-800 hover:bg-amber-100 active:scale-[0.98] transition-all shadow-sm cursor-pointer shrink-0';
+          labelHafalan.textContent = 'Mode Hafalan';
+          iconHafalanOff.classList.remove('hidden');
+          iconHafalanOn.classList.add('hidden');
+          bannerHafalan.classList.add('hidden');
+        }
+      }
+
+      btnHafalan.addEventListener('click', function () {
+        isHafalanMode = !isHafalanMode;
+        revealedCards.clear();
+        updateHafalanUI();
+        renderMufrodat();
+      });
+
+      btnResetIntip.addEventListener('click', function () {
+        revealedCards.clear();
+        renderMufrodat();
+      });
+
+      containerEl.addEventListener('click', function (e) {
+        const audioBtn = e.target.closest('.card-audio-btn');
+        if (audioBtn) {
+          e.stopPropagation();
+          const no = Number(audioBtn.getAttribute('data-audio-no'));
+          const item = MUFRODAT_DATA.find(function (d) { return d.no === no; });
+          if (item) toggleCardAudio(item);
+          return;
+        }
+
+        if (isHafalanMode) {
+          const cardEl = e.target.closest('.mufrodat-card');
+          if (cardEl) {
+            const cardNo = Number(cardEl.getAttribute('data-card-no'));
+            if (revealedCards.has(cardNo)) {
+              revealedCards.delete(cardNo);
+            } else {
+              revealedCards.add(cardNo);
+            }
+            renderMufrodat();
+          }
+        }
+      });
+
+      containerEl.addEventListener('keydown', function (e) {
+        if ((e.key === 'Enter' || e.key === ' ') && isHafalanMode) {
+          if (e.target.closest('.card-audio-btn')) return;
+          const cardEl = e.target.closest('.mufrodat-card');
+          if (cardEl) {
+            e.preventDefault();
+            const cardNo = Number(cardEl.getAttribute('data-card-no'));
+            if (revealedCards.has(cardNo)) {
+              revealedCards.delete(cardNo);
+            } else {
+              revealedCards.add(cardNo);
+            }
+            renderMufrodat();
+          }
+        }
+      });
+
+      /* =====================================================================
+         10. MANAJEMEN 5 TEKS QIRA'AH, TAB, HARAKAT & TERJEMAHAN
+         ===================================================================== */
+      function renderQiraahTabs() {
+        qiraahTabsEl.innerHTML = QIRAAH_LIST.map(function (item, idx) {
+          const isActive = idx === activeQiraahIndex;
+          const btnClass = isActive
+            ? 'qiraah-tab-btn shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer bg-emeraldbrand-700 text-white shadow-sm'
+            : 'qiraah-tab-btn shrink-0 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all cursor-pointer bg-white text-slate-600 border border-slate-200 hover:border-emeraldbrand-600 hover:text-emeraldbrand-700';
+
+          return `
+            <button type="button"
+                    role="tab"
+                    data-qiraah-idx="${idx}"
+                    aria-selected="${isActive ? 'true' : 'false'}"
+                    class="${btnClass}">
+              ${item.tabLabel}
+            </button>
+          `;
+        }).join('');
+      }
+
+      function renderActiveQiraahText() {
+        const current = QIRAAH_LIST[activeQiraahIndex];
+        const paragraphs = isWithHarakat ? current.paragraphsWithHarakat : current.paragraphsWithoutHarakat;
+
+        // Trigger animasi halus ulang saat teks/mode berganti
+        qiraahTextDisplay.classList.remove('animate-fade-up');
+        void qiraahTextDisplay.offsetWidth;
+        qiraahTextDisplay.classList.add('animate-fade-up');
+
+        qiraahTextDisplay.innerHTML = paragraphs.map(function (p) {
+          return `<p class="arabic-text text-slate-900 text-right sm:text-justify">${p}</p>`;
+        }).join('');
+      }
+
+      function loadQiraahByIndex(index) {
+        if (index < 0 || index >= QIRAAH_LIST.length) return;
+
+        // Hentikan audio yang sedang diputar saat berpindah teks
+        stopQiraahAudio();
+        activeQiraahIndex = index;
+
+        const current = QIRAAH_LIST[activeQiraahIndex];
+
+        // Perbarui metadata tampilan
+        qiraahStepBadge.textContent = 'Teks ' + current.id + ' / ' + QIRAAH_LIST.length;
+        qiraahActiveTitle.textContent = current.title;
+        qiraahActiveTime.textContent = current.timeInfo;
+        qiraahAudioFilename.textContent = current.audioPath;
+        qiraahSubtitleTag.textContent = 'Teks ' + current.id + ' • ' + current.title;
+
+        // Perbarui label pemutar audio
+        qiraahAudioLabel.innerHTML = `
+          <svg class="w-4 h-4 text-goldsoft-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+          </svg>
+          Audio Bacaan Teks ${current.id}
+        `;
+        qiraahAudioLabelMobile.textContent = 'Audio Teks ' + current.id;
+
+        // Muat sumber audio baru & reset slider waktu
+        qiraahAudio.src = encodeURI(current.audioPath);
+        qiraahAudio.playbackRate = currentPlaybackRate;
+        qiraahAudio.load();
+        qiraahSlider.value = 0;
+        qiraahSlider.max = 100;
+        qiraahCurrentTime.textContent = '00:00';
+        qiraahDuration.textContent = '00:00';
+        if (qiraahStatusText) qiraahStatusText.textContent = 'Siap diputar';
+        if (qiraahStatusTextMobile) qiraahStatusTextMobile.textContent = 'Siap diputar';
+
+        // Perbarui teks Arab & terjemahan
+        renderActiveQiraahText();
+        terjemahanBadge.textContent = 'Terjemahan Bahasa Indonesia — Teks ' + current.id;
+        terjemahanContent.innerHTML = current.translation.map(function (p) {
+          return `<p>${p}</p>`;
+        }).join('');
+
+        // Perbarui tombol Sebelumnya / Selanjutnya
+        btnPrevTeks.disabled = activeQiraahIndex === 0;
+        btnNextTeks.disabled = activeQiraahIndex === QIRAAH_LIST.length - 1;
+
+        // Perbarui tampilan Tab aktif
+        renderQiraahTabs();
+      }
+
+      qiraahTabsEl.addEventListener('click', function (e) {
+        const tabBtn = e.target.closest('.qiraah-tab-btn');
+        if (!tabBtn) return;
+        const idx = Number(tabBtn.getAttribute('data-qiraah-idx'));
+        if (!isNaN(idx) && idx !== activeQiraahIndex) {
+          loadQiraahByIndex(idx);
+        }
+      });
+
+      btnPrevTeks.addEventListener('click', function () {
+        if (activeQiraahIndex > 0) loadQiraahByIndex(activeQiraahIndex - 1);
+      });
+
+      btnNextTeks.addEventListener('click', function () {
+        if (activeQiraahIndex < QIRAAH_LIST.length - 1) loadQiraahByIndex(activeQiraahIndex + 1);
+      });
+
+      function setQiraahMode(withHarakat) {
+        isWithHarakat = withHarakat;
+        renderActiveQiraahText();
+
+        if (withHarakat) {
+          badgeQiraahMode.innerHTML = '<span class="w-2 h-2 rounded-full bg-emeraldbrand-600"></span> Mode: Dengan Harakat (بِالتَّشْكِيل)';
+          badgeQiraahMode.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold bg-emeraldbrand-100 text-emeraldbrand-900';
+
+          btnModeHarakat.setAttribute('aria-selected', 'true');
+          btnModeTanpa.setAttribute('aria-selected', 'false');
+          btnModeHarakat.className = 'flex flex-col items-center justify-center px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-emeraldbrand-700 text-white shadow-sm transition-all cursor-pointer';
+          btnModeHarakat.querySelector('.arabic-text').className = 'arabic-text text-amber-200 !text-[13pt] !leading-[1.3] font-normal';
+
+          btnModeTanpa.className = 'flex flex-col items-center justify-center px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:text-emeraldbrand-800 transition-all cursor-pointer';
+          btnModeTanpa.querySelector('.arabic-text').className = 'arabic-text text-slate-500 !text-[13pt] !leading-[1.3] font-normal';
+        } else {
+          badgeQiraahMode.innerHTML = '<span class="w-2 h-2 rounded-full bg-goldsoft-600"></span> Mode: Tanpa Harakat (بِدُونِ تَشْكِيل)';
+          badgeQiraahMode.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold bg-amber-100 text-amber-900';
+
+          btnModeHarakat.setAttribute('aria-selected', 'false');
+          btnModeTanpa.setAttribute('aria-selected', 'true');
+          btnModeTanpa.className = 'flex flex-col items-center justify-center px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-goldsoft-600 text-white shadow-sm transition-all cursor-pointer';
+          btnModeTanpa.querySelector('.arabic-text').className = 'arabic-text text-amber-100 !text-[13pt] !leading-[1.3] font-normal';
+
+          btnModeHarakat.className = 'flex flex-col items-center justify-center px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-600 hover:text-emeraldbrand-800 transition-all cursor-pointer';
+          btnModeHarakat.querySelector('.arabic-text').className = 'arabic-text text-slate-500 !text-[13pt] !leading-[1.3] font-normal';
+        }
+      }
+
+      btnModeHarakat.addEventListener('click', function () { setQiraahMode(true); });
+      btnModeTanpa.addEventListener('click', function () { setQiraahMode(false); });
+
+      btnTerjemahan.addEventListener('click', function () {
+        const isHidden = boxTerjemahan.classList.contains('hidden');
+        if (isHidden) {
+          boxTerjemahan.classList.remove('hidden');
+          labelTerjemahan.textContent = 'Sembunyikan Terjemahan';
+          btnTerjemahan.setAttribute('aria-expanded', 'true');
+        } else {
+          boxTerjemahan.classList.add('hidden');
+          labelTerjemahan.textContent = 'Tampilkan Terjemahan';
+          btnTerjemahan.setAttribute('aria-expanded', 'false');
+        }
+      });
+
+      /* =====================================================================
+         11. PEMUTAR AUDIO KUSTOM QIRA'AH (Audio/teks 1..5.mpeg)
+         ===================================================================== */
+      function formatTime(sec) {
+        if (!isFinite(sec) || sec < 0) return '00:00';
+        const minutes = Math.floor(sec / 60);
+        const seconds = Math.floor(sec % 60);
+        return String(minutes).padStart(2, '0') + ':' + String(seconds).padStart(2, '0');
+      }
+
+      function updateQiraahPlayUI(isPlaying) {
+        if (isPlaying) {
+          qiraahIconPlay.classList.add('hidden');
+          qiraahIconPause.classList.remove('hidden');
+          qiraahPlayBtn.setAttribute('aria-label', 'Jeda Audio Teks Qira\'ah');
+          if (qiraahStatusText) qiraahStatusText.textContent = 'Sedang diputar...';
+          if (qiraahStatusTextMobile) qiraahStatusTextMobile.textContent = 'Sedang diputar...';
+        } else {
+          qiraahIconPlay.classList.remove('hidden');
+          qiraahIconPause.classList.add('hidden');
+          qiraahPlayBtn.setAttribute('aria-label', 'Putar Audio Teks Qira\'ah');
+          const pausedText = qiraahAudio.currentTime > 0 ? 'Dijeda' : 'Siap diputar';
+          if (qiraahStatusText) qiraahStatusText.textContent = pausedText;
+          if (qiraahStatusTextMobile) qiraahStatusTextMobile.textContent = pausedText;
+        }
+      }
+
+      qiraahPlayBtn.addEventListener('click', function () {
+        if (!qiraahAudio.paused) {
+          qiraahAudio.pause();
+          updateQiraahPlayUI(false);
+          return;
+        }
+
+        // Hentikan audio kartu mufrodat jika sedang berjalan
+        stopCardAudio();
+
+        const current = QIRAAH_LIST[activeQiraahIndex];
+        try {
+          qiraahAudio.playbackRate = currentPlaybackRate;
+          const playPromise = qiraahAudio.play();
+          if (playPromise !== undefined) {
+            playPromise
+              .then(function () {
+                updateQiraahPlayUI(true);
+              })
+              .catch(function (err) {
+                if (err && err.name === 'AbortError') return;
+                updateQiraahPlayUI(false);
+                showToast('File "' + current.audioPath + '" tidak ditemukan di folder lokal.');
+              });
+          } else {
+            updateQiraahPlayUI(true);
+          }
+        } catch (err) {
+          updateQiraahPlayUI(false);
+          showToast('File "' + current.audioPath + '" tidak ditemukan di folder lokal.');
+        }
+      });
+
+      qiraahAudio.addEventListener('loadedmetadata', function () {
+        qiraahDuration.textContent = formatTime(qiraahAudio.duration);
+        qiraahSlider.max = isFinite(qiraahAudio.duration) ? qiraahAudio.duration : 100;
+      });
+
+      qiraahAudio.addEventListener('timeupdate', function () {
+        qiraahCurrentTime.textContent = formatTime(qiraahAudio.currentTime);
+        if (isFinite(qiraahAudio.duration) && qiraahAudio.duration > 0) {
+          qiraahSlider.max = qiraahAudio.duration;
+          qiraahSlider.value = qiraahAudio.currentTime;
+        }
+      });
+
+      qiraahAudio.addEventListener('ended', function () {
+        updateQiraahPlayUI(false);
+        qiraahSlider.value = 0;
+        qiraahCurrentTime.textContent = '00:00';
+        if (qiraahStatusText) qiraahStatusText.textContent = 'Selesai diputar';
+        if (qiraahStatusTextMobile) qiraahStatusTextMobile.textContent = 'Selesai diputar';
+      });
+
+      qiraahSlider.addEventListener('input', function () {
+        if (isFinite(qiraahAudio.duration) && qiraahAudio.duration > 0) {
+          qiraahAudio.currentTime = Number(qiraahSlider.value);
+          qiraahCurrentTime.textContent = formatTime(qiraahAudio.currentTime);
+        }
+      });
+
+      // Kontrol Kecepatan Putar (0.75x / 1x / 1.25x)
+      speedButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          currentPlaybackRate = Number(btn.getAttribute('data-speed')) || 1;
+          qiraahAudio.playbackRate = currentPlaybackRate;
+
+          speedButtons.forEach(function (b) {
+            const active = b === btn;
+            b.className = active
+              ? 'speed-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-emeraldbrand-700 text-white shadow-xs transition-all cursor-pointer'
+              : 'speed-btn px-2.5 py-1 rounded-lg text-[11px] font-bold text-slate-600 hover:text-emeraldbrand-800 transition-all cursor-pointer';
+          });
+        });
+      });
+
+      /* Highlight Quick Nav Pills di Header */
+      const pillMufrodat = document.getElementById('pill-mufrodat');
+      const pillQiraah = document.getElementById('pill-qiraah');
+
+      function setActivePill(activeEl, inactiveEl) {
+        activeEl.className = 'inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-emeraldbrand-800 shadow-sm hover:bg-amber-50 transition-all';
+        inactiveEl.className = 'inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-emerald-950/40 text-white border border-white/25 hover:bg-white/20 transition-all';
+      }
+
+      pillMufrodat.addEventListener('click', function () { setActivePill(pillMufrodat, pillQiraah); });
+      pillQiraah.addEventListener('click', function () { setActivePill(pillQiraah, pillMufrodat); });
+
+      /* =====================================================================
+         12. INISIALISASI AWAL
+         ===================================================================== */
+      updateHafalanUI();
+      renderMufrodat();
+      loadQiraahByIndex(0);
+    })();
+  </script>
+</body>
+</html>

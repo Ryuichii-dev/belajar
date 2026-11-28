@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profil Pengembang — Media Pembelajaran Bahasa Arab Kelas 8 MTs N 1 Surakarta</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans (UI Bahasa Indonesia) & Amiri (Fallback Teks Arab) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Konfigurasi Tailwind kustom seragam dengan Materi 1, 2, dan 3 -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            cream: {
+              50: '#fdfcf9',
+              100: '#faf6ee',
+              200: '#f3eadb',
+            },
+            emeraldbrand: {
+              50: '#ecfdf5',
+              100: '#d1fae5',
+              200: '#a7f3d0',
+              600: '#059669',
+              700: '#047857',
+              800: '#065f46',
+              900: '#064e3b',
+            },
+            goldsoft: {
+              50: '#fffbeb',
+              100: '#fef3c7',
+              400: '#fbbf24',
+              500: '#f59e0b',
+              600: '#d97706',
+              700: '#b45309',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* =====================================================================
+       TIPOGRAFI ARAB KONSISTEN: Traditional Arabic, 18pt, RTL, line-height 2.1
+       ===================================================================== */
+    .arabic-text {
+      font-family: 'Traditional Arabic', 'Amiri', serif;
+      font-size: 18pt;
+      direction: rtl;
+      line-height: 2.1;
+      font-feature-settings: "kern" 1, "liga" 1;
+    }
+
+    /* Motif geometris Islami lembut untuk latar belakang header */
+    .islamic-header-bg {
+      background: linear-gradient(135deg, #064e3b 0%, #047857 55%, #0f766e 100%);
+      background-image:
+        radial-gradient(rgba(255, 255, 255, 0.11) 1.2px, transparent 1.2px),
+        radial-gradient(rgba(251, 191, 36, 0.15) 1.2px, transparent 1.2px),
+        linear-gradient(135deg, #064e3b 0%, #047857 55%, #0f766e 100%);
+      background-size: 26px 26px, 26px 26px, 100% 100%;
+      background-position: 0 0, 13px 13px, 0 0;
+    }
+
+    /* Animasi muncul halus */
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-fade-up {
+      animation: fadeSlideUp 0.3s ease-out forwards;
+    }
+  </style>
+</head>
+
+<body class="bg-cream-50 text-slate-800 font-sans antialiased min-h-screen pb-28 selection:bg-emeraldbrand-100 selection:text-emeraldbrand-900">
+
+  <!-- ==================== NOTIFIKASI TOAST (INFO / SALIN EMAIL) ==================== -->
+  <div id="toast-container"
+       role="status"
+       aria-live="polite"
+       class="fixed top-4 left-1/2 -translate-x-1/2 z-[70] w-[calc(100%-2rem)] max-w-md pointer-events-none transition-all duration-300 opacity-0 -translate-y-4">
+    <div class="pointer-events-auto flex items-center gap-3 px-4 py-3.5 rounded-2xl bg-slate-900/95 text-white shadow-xl border border-emerald-400/40 backdrop-blur-md">
+      <div class="w-8 h-8 rounded-xl bg-emerald-500/20 text-emerald-300 flex items-center justify-center shrink-0">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+        </svg>
+      </div>
+      <div class="flex-1 min-w-0">
+        <p id="toast-title" class="text-xs font-bold text-emerald-300 uppercase tracking-wide">Berhasil</p>
+        <p id="toast-message" class="text-xs sm:text-sm text-slate-100 mt-0.5 break-words leading-snug"></p>
+      </div>
+      <button type="button" id="toast-close" aria-label="Tutup notifikasi"
+              class="text-slate-400 hover:text-white p-1 rounded-lg transition-colors cursor-pointer">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== HEADER ATAS ==================== -->
+  <header class="islamic-header-bg relative overflow-hidden text-white shadow-lg rounded-b-3xl">
+    <!-- Dekorasi cahaya lembut -->
+    <div class="pointer-events-none absolute -top-16 -right-14 w-56 h-56 rounded-full bg-emerald-300/15 blur-3xl"></div>
+    <div class="pointer-events-none absolute -bottom-16 -left-14 w-52 h-52 rounded-full bg-amber-400/20 blur-3xl"></div>
+
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-5 pb-14 sm:pb-16 relative z-10">
+      <!-- Baris navigasi atas -->
+      <div class="flex flex-wrap items-center justify-between gap-2.5 mb-5">
+        <a href="index.html"
+           class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white/15 hover:bg-white/25 border border-white/20 backdrop-blur-sm text-white transition-all active:scale-[0.98]">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+          </svg>
+          Kembali ke Dashboard
+        </a>
+
+        <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-[11px] sm:text-xs font-bold tracking-wider uppercase bg-amber-400/20 border border-amber-300/35 text-amber-100">
+          <span class="w-2 h-2 rounded-full bg-amber-300"></span>
+          Tim Pengembang &bull; PBA UIN RMS
+        </span>
+      </div>
+
+      <!-- Judul Halaman -->
+      <div class="text-center">
+        <h1 class="arabic-text font-bold text-white drop-shadow-sm !leading-[1.7]" dir="rtl" lang="ar">
+          فَرِيقُ الْمُطَوِّرِينَ
+        </h1>
+        <p class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white -mt-1">
+          Profil <span class="text-amber-300">Tim Pengembang</span>
+        </p>
+        <p class="text-xs sm:text-sm text-emerald-100/95 mt-1.5 max-w-2xl mx-auto leading-relaxed">
+          Mahasiswi Program Studi Pendidikan Bahasa Arab, UIN Raden Mas Said Surakarta — dipersembahkan untuk siswa Kelas VIII MTs N 1 Surakarta.
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== KONTEN UTAMA ==================== -->
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 -mt-9 relative z-20 space-y-7">
+
+    <!-- ==================== 1. KARTU PENGANTAR & MOTTO TIM ==================== -->
+    <section aria-label="Pengantar dan Motto" class="animate-fade-up bg-white rounded-3xl shadow-md border border-cream-200 overflow-hidden">
+      <div class="h-1.5 w-full bg-gradient-to-r from-emeraldbrand-800 via-emeraldbrand-600 to-goldsoft-500"></div>
+
+      <div class="p-6 sm:p-7 text-center">
+        <!-- Badge Institusi -->
+        <div class="flex flex-wrap items-center justify-center gap-2 mb-3">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] sm:text-xs font-bold bg-emeraldbrand-50 text-emeraldbrand-800 border border-emeraldbrand-200">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5z" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
+            </svg>
+            Pendidikan Bahasa Arab &bull; UIN Raden Mas Said Surakarta
+          </span>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] sm:text-xs font-bold bg-amber-50 text-amber-900 border border-amber-200">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+            </svg>
+            Sasaran: MTs N 1 Surakarta (Kelas VIII)
+          </span>
+        </div>
+
+        <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 tracking-tight">
+          Solusi Belajar Mufrodat &amp; Qira'ah Tanpa Harakat
+        </h2>
+        <p class="text-xs sm:text-sm text-slate-600 mt-2 max-w-3xl mx-auto leading-relaxed">
+          Media pembelajaran berbasis web ini dirancang khusus untuk membantu siswa <strong>Kelas VIII MTs N 1 Surakarta</strong> yang mengalami kesulitan dalam <strong>membaca teks Bahasa Arab tanpa harakat (teks gundul)</strong> sekaligus memperkaya <strong>penguasaan kosakata (mufrodat)</strong> melalui kartu visual-audio, mode hafalan, serta latihan membaca bertahap.
+        </p>
+      </div>
+
+      <!-- Strip Motto Berbahasa Arab Estetik Khusus Mufrodat & Qira'ah -->
+      <div class="relative bg-gradient-to-b from-cream-100/95 to-amber-50/60 border-t border-cream-200 px-6 py-5 text-center overflow-hidden">
+        <!-- Ornamen bintang sudut lembut -->
+        <div class="pointer-events-none absolute top-3 left-5 text-goldsoft-500/30" aria-hidden="true">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8L12 2z" />
+          </svg>
+        </div>
+        <div class="pointer-events-none absolute bottom-3 right-5 text-emeraldbrand-600/25" aria-hidden="true">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8L12 2z" />
+          </svg>
+        </div>
+
+        <div class="inline-flex items-center gap-2 px-3 py-0.5 rounded-full bg-white/80 border border-amber-200/80 mb-2">
+          <span class="w-1.5 h-1.5 rounded-full bg-goldsoft-500"></span>
+          <span class="text-[10px] font-extrabold uppercase tracking-widest text-goldsoft-700">
+            Motto Pembelajaran
+          </span>
+          <span class="w-1.5 h-1.5 rounded-full bg-goldsoft-500"></span>
+        </div>
+
+        <p class="arabic-text font-bold text-emeraldbrand-900 !leading-[1.95] max-w-3xl mx-auto" dir="rtl" lang="ar">
+          «بِإِتْقَانِ الْمُفْرَدَاتِ يَنْفَتِحُ بَابُ الْفَهْمِ، وَبِالْمُمَارَسَةِ تَسْهُلُ الْقِرَاءَةُ بِدُونِ شَكْلٍ»
+        </p>
+        <p class="text-xs sm:text-sm italic font-medium text-slate-600 mt-1 max-w-2xl mx-auto leading-relaxed">
+          “Dengan menguasai mufrodat terbukalah pintu pemahaman, dan dengan terus berlatih membaca teks tanpa harakat pun akan menjadi mudah.”
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== 2. KARTU ANGGOTA TIM PENGEMBANG (3 ORANG) ==================== -->
+    <section aria-label="Anggota Tim Pengembang">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4 px-1">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-2xl bg-emeraldbrand-50 border border-emeraldbrand-200 flex items-center justify-center text-emeraldbrand-700 shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+            </svg>
+          </div>
+          <div>
+            <h3 class="text-base sm:text-lg font-extrabold text-slate-900">Tim Penyusun Media</h3>
+            <p class="text-xs text-slate-500">3 Mahasiswi Pendidikan Bahasa Arab • UIN Raden Mas Said Surakarta</p>
+          </div>
+        </div>
+        <span class="self-start sm:self-auto px-3 py-1 rounded-full text-[11px] font-bold bg-white text-emeraldbrand-800 border border-emeraldbrand-200 shadow-xs">
+          3 Pengembang
+        </span>
+      </div>
+
+      <!-- Grid 3 Kartu Pengembang -->
+      <div id="team-grid" class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <!-- Dirender dinamis oleh JavaScript -->
+      </div>
+    </section>
+
+    <!-- ==================== 3. LATAR BELAKANG SOLUSI & INFORMASI MEDIA ==================== -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+      <!-- Kartu Kiri: Tujuan & Solusi Kesulitan Belajar -->
+      <section aria-label="Tujuan Pembelajaran" class="bg-white rounded-3xl shadow-sm border border-cream-200 p-6 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center gap-3 mb-5">
+            <div class="w-10 h-10 rounded-2xl bg-emeraldbrand-50 border border-emeraldbrand-200 flex items-center justify-center text-emeraldbrand-700 shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-base sm:text-lg font-extrabold text-slate-900">Fokus &amp; Tujuan Media</h3>
+              <p class="text-xs text-slate-500">Menjawab kendala belajar siswa Kelas VIII MTs N 1 Surakarta</p>
+            </div>
+          </div>
+
+          <div class="space-y-3.5">
+            <!-- Solusi 1 -->
+            <div class="p-4 rounded-2xl bg-emeraldbrand-50/70 border border-emeraldbrand-100">
+              <div class="flex items-center gap-2 mb-1">
+                <span class="w-6 h-6 rounded-lg bg-emeraldbrand-700 text-white text-xs font-extrabold flex items-center justify-center shrink-0">1</span>
+                <h4 class="text-xs sm:text-sm font-extrabold text-emeraldbrand-900">Mengatasi Kekurangan Mufrodat</h4>
+              </div>
+              <p class="text-xs text-slate-600 leading-relaxed pl-8">
+                Menyajikan kosakata per bab dalam bentuk <strong>Kartu Mufrodat</strong> lengkap dengan ilustrasi gambar, pelafalan audio, tulisan Latin, arti, serta <strong>Mode Hafalan</strong> untuk menguji ingatan secara mandiri.
+              </p>
+            </div>
+
+            <!-- Solusi 2 -->
+            <div class="p-4 rounded-2xl bg-amber-50/80 border border-amber-200/80">
+              <div class="flex items-center gap-2 mb-1">
+                <span class="w-6 h-6 rounded-lg bg-goldsoft-600 text-white text-xs font-extrabold flex items-center justify-center shrink-0">2</span>
+                <h4 class="text-xs sm:text-sm font-extrabold text-amber-950">Melatih Membaca Tanpa Harakat</h4>
+              </div>
+              <p class="text-xs text-slate-600 leading-relaxed pl-8">
+                Setiap teks bacaan (Qira'ah) dilengkapi pilihan <strong>Dengan Harakat (بِالتَّشْكِيل)</strong> dan <strong>Tanpa Harakat (بِدُونِ تَشْكِيل)</strong> beserta audio bacaan dan terjemahan, agar siswa terbiasa beralih dari teks berharakat ke teks gundul secara bertahap.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Kartu Kanan: Informasi Media Pembelajaran -->
+      <section aria-label="Informasi Media Pembelajaran" class="bg-white rounded-3xl shadow-sm border border-cream-200 p-6 flex flex-col justify-between">
+        <div>
+          <div class="flex items-center gap-3 mb-5">
+            <div class="w-10 h-10 rounded-2xl bg-amber-50 border border-amber-200 flex items-center justify-center text-goldsoft-600 shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-base sm:text-lg font-extrabold text-slate-900">Informasi Media Pembelajaran</h3>
+              <p class="text-xs text-slate-500">Identitas &amp; spesifikasi aplikasi pembelajaran</p>
+            </div>
+          </div>
+
+          <dl id="app-info-list" class="divide-y divide-cream-200 text-xs sm:text-sm">
+            <!-- Dirender dinamis oleh JavaScript -->
+          </dl>
+        </div>
+
+        <!-- Ringkasan Fitur -->
+        <div class="mt-5 grid grid-cols-2 gap-2.5">
+          <div class="p-2.5 rounded-xl bg-cream-100 border border-cream-200 text-center">
+            <p class="text-base font-extrabold text-emeraldbrand-800">36</p>
+            <p class="text-[11px] font-semibold text-slate-500">Kartu Mufrodat Audio</p>
+          </div>
+          <div class="p-2.5 rounded-xl bg-cream-100 border border-cream-200 text-center">
+            <p class="text-base font-extrabold text-goldsoft-700">7</p>
+            <p class="text-[11px] font-semibold text-slate-500">Teks Qira'ah 2 Mode</p>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- ==================== 4. CAKUPAN MATERI & PINTASAN CEPAT ==================== -->
+    <section aria-label="Cakupan Materi" class="bg-white rounded-3xl shadow-sm border border-cream-200 p-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-5">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-2xl bg-emeraldbrand-50 border border-emeraldbrand-200 flex items-center justify-center text-emeraldbrand-700 shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+            </svg>
+          </div>
+          <div>
+            <h3 class="text-base sm:text-lg font-extrabold text-slate-900">Cakupan Materi Ajar Kelas VIII</h3>
+            <p class="text-xs text-slate-500">Klik salah satu bab di bawah ini untuk langsung mulai belajar</p>
+          </div>
+        </div>
+        <span class="self-start sm:self-auto px-3 py-1 rounded-full text-[11px] font-bold bg-cream-100 text-slate-600 border border-cream-200">
+          3 Bab Tersedia
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <!-- Bab 1 -->
+        <a href="materi1.html"
+           class="group p-4 rounded-2xl bg-cream-50 hover:bg-emeraldbrand-50/70 border border-cream-200 hover:border-emeraldbrand-600/50 transition-all flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="px-2.5 py-0.5 rounded-lg text-[11px] font-extrabold bg-emeraldbrand-700 text-white">Bab 1</span>
+              <span class="text-[11px] font-semibold text-slate-400">19 Mufrodat • 1 Qira'ah</span>
+            </div>
+            <p class="arabic-text font-bold text-emeraldbrand-900 text-right !leading-[1.6]" dir="rtl" lang="ar">السَّاعَةُ</p>
+            <h4 class="text-sm font-extrabold text-slate-900 group-hover:text-emeraldbrand-800 mt-1">As-Sā'ah (Jam &amp; Waktu)</h4>
+          </div>
+          <span class="mt-3 inline-flex items-center gap-1 text-xs font-bold text-emeraldbrand-700 group-hover:translate-x-1 transition-transform">
+            Buka Materi 1
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+          </span>
+        </a>
+
+        <!-- Bab 2 -->
+        <a href="materi2.html"
+           class="group p-4 rounded-2xl bg-cream-50 hover:bg-emeraldbrand-50/70 border border-cream-200 hover:border-emeraldbrand-600/50 transition-all flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="px-2.5 py-0.5 rounded-lg text-[11px] font-extrabold bg-goldsoft-600 text-white">Bab 2</span>
+              <span class="text-[11px] font-semibold text-slate-400">7 Mufrodat • 5 Qira'ah</span>
+            </div>
+            <p class="arabic-text font-bold text-emeraldbrand-900 text-right !leading-[1.6]" dir="rtl" lang="ar">يَوْمِيَّاتُنَا</p>
+            <h4 class="text-sm font-extrabold text-slate-900 group-hover:text-emeraldbrand-800 mt-1">Yaumiyyātunā (Keseharian)</h4>
+          </div>
+          <span class="mt-3 inline-flex items-center gap-1 text-xs font-bold text-emeraldbrand-700 group-hover:translate-x-1 transition-transform">
+            Buka Materi 2
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+          </span>
+        </a>
+
+        <!-- Bab 3 -->
+        <a href="materi3.html"
+           class="group p-4 rounded-2xl bg-cream-50 hover:bg-emeraldbrand-50/70 border border-cream-200 hover:border-emeraldbrand-600/50 transition-all flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="px-2.5 py-0.5 rounded-lg text-[11px] font-extrabold bg-emeraldbrand-700 text-white">Bab 3</span>
+              <span class="text-[11px] font-semibold text-slate-400">10 Mufrodat • 1 Qira'ah</span>
+            </div>
+            <p class="arabic-text font-bold text-emeraldbrand-900 text-right !leading-[1.6]" dir="rtl" lang="ar">الهِوَايَةُ</p>
+            <h4 class="text-sm font-extrabold text-slate-900 group-hover:text-emeraldbrand-800 mt-1">Al-Hiwāyah (Hobi)</h4>
+          </div>
+          <span class="mt-3 inline-flex items-center gap-1 text-xs font-bold text-emeraldbrand-700 group-hover:translate-x-1 transition-transform">
+            Buka Materi 3
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+          </span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ==================== 5. SUMBER REFERENSI & HAK CIPTA ==================== -->
+    <section aria-label="Referensi" class="rounded-2xl bg-emeraldbrand-900 text-emerald-50 p-5 sm:p-6 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div class="space-y-1">
+        <p class="text-xs font-bold uppercase tracking-wider text-amber-300">Sumber Materi &amp; Persembahan</p>
+        <p class="text-xs sm:text-sm text-emerald-100 leading-relaxed">
+          Disusun mengacu pada Buku Bahasa Arab MTs Kelas VIII Kementerian Agama RI serta bahan pengayaan untuk mendukung pembelajaran di MTs N 1 Surakarta.
+        </p>
+      </div>
+      <div class="shrink-0 text-left sm:text-right">
+        <p class="text-xs font-bold text-white">&copy; 2026 Tim Pengembang PBA</p>
+        <p class="text-[11px] text-emerald-200/80">UIN Raden Mas Said Surakarta</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== MODAL PILIH MATERI (DARI TOMBOL FOOTER MATERI) ==================== -->
+  <div id="materi-modal"
+       class="fixed inset-0 z-[65] hidden items-end sm:items-center justify-center bg-slate-900/50 backdrop-blur-xs p-0 sm:p-4"
+       role="dialog"
+       aria-modal="true"
+       aria-labelledby="materi-modal-title">
+    <div id="materi-modal-panel"
+         class="w-full sm:max-w-md bg-white rounded-t-3xl sm:rounded-3xl shadow-2xl border border-cream-200 overflow-hidden animate-fade-up">
+      <div class="h-1.5 w-full bg-gradient-to-r from-emeraldbrand-800 via-emeraldbrand-600 to-goldsoft-500"></div>
+      <div class="p-5 sm:p-6">
+        <div class="flex items-center justify-between gap-3 mb-4">
+          <div>
+            <h3 id="materi-modal-title" class="text-base sm:text-lg font-extrabold text-slate-900">Pilih Bab Materi</h3>
+            <p class="text-xs text-slate-500">Langsung menuju halaman materi yang ingin dipelajari</p>
+          </div>
+          <button type="button" id="close-materi-modal" aria-label="Tutup pilihan materi"
+                  class="w-9 h-9 rounded-xl bg-cream-100 hover:bg-cream-200 text-slate-600 flex items-center justify-center transition-colors cursor-pointer">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="space-y-2.5">
+          <a href="materi1.html"
+             class="flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-cream-50 hover:bg-emeraldbrand-50 border border-cream-200 hover:border-emeraldbrand-600/50 transition-all">
+            <div class="flex items-center gap-3">
+              <span class="w-9 h-9 rounded-xl bg-emeraldbrand-700 text-white flex items-center justify-center text-sm font-extrabold shrink-0">1</span>
+              <div>
+                <p class="text-sm font-extrabold text-slate-900">As-Sā'ah (Jam &amp; Waktu)</p>
+                <p class="text-xs text-slate-500">19 Mufrodat • Teks Qira'ah</p>
+              </div>
+            </div>
+            <span class="arabic-text font-bold text-emeraldbrand-800 !text-[15pt] !leading-none" dir="rtl" lang="ar">السَّاعَةُ</span>
+          </a>
+
+          <a href="materi2.html"
+             class="flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-cream-50 hover:bg-emeraldbrand-50 border border-cream-200 hover:border-emeraldbrand-600/50 transition-all">
+            <div class="flex items-center gap-3">
+              <span class="w-9 h-9 rounded-xl bg-goldsoft-600 text-white flex items-center justify-center text-sm font-extrabold shrink-0">2</span>
+              <div>
+                <p class="text-sm font-extrabold text-slate-900">Yaumiyyātunā (Keseharian)</p>
+                <p class="text-xs text-slate-500">7 Mufrodat • 5 Teks Qira'ah</p>
+              </div>
+            </div>
+            <span class="arabic-text font-bold text-emeraldbrand-800 !text-[15pt] !leading-none" dir="rtl" lang="ar">يَوْمِيَّاتُنَا</span>
+          </a>
+
+          <a href="materi3.html"
+             class="flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-cream-50 hover:bg-emeraldbrand-50 border border-cream-200 hover:border-emeraldbrand-600/50 transition-all">
+            <div class="flex items-center gap-3">
+              <span class="w-9 h-9 rounded-xl bg-emeraldbrand-700 text-white flex items-center justify-center text-sm font-extrabold shrink-0">3</span>
+              <div>
+                <p class="text-sm font-extrabold text-slate-900">Al-Hiwāyah (Hobi)</p>
+                <p class="text-xs text-slate-500">10 Mufrodat • Teks Qira'ah</p>
+              </div>
+            </div>
+            <span class="arabic-text font-bold text-emeraldbrand-800 !text-[15pt] !leading-none" dir="rtl" lang="ar">الهِوَايَةُ</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== FOOTER NAVIGASI TETAP (FIXED BOTTOM NAV) ==================== -->
+  <footer class="fixed bottom-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-t border-cream-200 shadow-[0_-4px_20px_rgba(6,78,59,0.08)]">
+    <nav aria-label="Navigasi Utama Aplikasi" class="max-w-5xl mx-auto px-2 sm:px-6 h-[68px] sm:h-[72px] grid grid-cols-3 items-center">
+
+      <!-- 1. Dashboard -->
+      <a href="index.html"
+         class="group flex flex-col items-center justify-center gap-1 py-2 px-2 rounded-2xl text-slate-500 hover:text-emeraldbrand-700 hover:bg-emeraldbrand-50/70 transition-all">
+        <svg class="w-5 h-5 sm:w-6 sm:h-6 transition-transform group-hover:-translate-y-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+        </svg>
+        <span class="text-[11px] sm:text-xs font-semibold">Dashboard</span>
+      </a>
+
+      <!-- 2. Materi (Membuka Modal Pilihan Bab 1, 2, 3) -->
+      <button type="button" id="btn-open-materi-modal"
+              class="group flex flex-col items-center justify-center gap-1 py-2 px-2 rounded-2xl text-slate-500 hover:text-emeraldbrand-700 hover:bg-emeraldbrand-50/70 transition-all cursor-pointer">
+        <svg class="w-5 h-5 sm:w-6 sm:h-6 transition-transform group-hover:-translate-y-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+        </svg>
+        <span class="text-[11px] sm:text-xs font-semibold">Materi</span>
+      </button>
+
+      <!-- 3. Profil Pengembang (STATUS AKTIF / HIGHLIGHT) -->
+      <a href="profil.html"
+         aria-current="page"
+         class="relative flex flex-col items-center justify-center gap-1 py-2 px-2 rounded-2xl text-emeraldbrand-800 bg-emeraldbrand-50 font-bold transition-all">
+        <span class="absolute top-0 left-1/2 -translate-x-1/2 w-11 h-1 rounded-b-full bg-emeraldbrand-700"></span>
+        <svg class="w-5 h-5 sm:w-6 sm:h-6 text-emeraldbrand-700" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+        </svg>
+        <span class="text-[11px] sm:text-xs font-extrabold text-center leading-tight">Profil Pengembang</span>
+      </a>
+
+    </nav>
+  </footer>
+
+  <!-- ==================== JAVASCRIPT TERSTRUKTUR ==================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* =====================================================================
+         1. DATA TIM PENGEMBANG & INFORMASI MEDIA PEMBELAJARAN
+            (Menggunakan lambang ornamen Islami estetik tanpa foto)
+         ===================================================================== */
+      const TEAM_MEMBERS = [
+        {
+          id: 1,
+          nama: 'Ela Agestina',
+          inisial: 'EA',
+          nim: '233121055',
+          prodi: 'Pendidikan Bahasa Arab',
+          kampus: 'UIN Raden Mas Said Surakarta',
+          sasaran: 'MTs N 1 Surakarta',
+          email: 'agestinaella@gmail.com',
+          ig: 'ella.aaz',
+          accent: 'emerald',
+          emblemType: 'quill'
+        },
+        {
+          id: 2,
+          nama: 'Hadziqotuzzulfa',
+          inisial: 'HZ',
+          nim: '233121052',
+          prodi: 'Pendidikan Bahasa Arab',
+          kampus: 'UIN Raden Mas Said Surakarta',
+          sasaran: 'MTs N 1 Surakarta',
+          email: 'zulfakhadziq@gmail.com',
+          ig: 'dzoelfaw',
+          accent: 'gold',
+          emblemType: 'book'
+        },
+        {
+          id: 3,
+          nama: "Zumrotun Nafi'ah",
+          inisial: 'ZN',
+          nim: '233121013',
+          prodi: 'Pendidikan Bahasa Arab',
+          kampus: 'UIN Raden Mas Said Surakarta',
+          sasaran: 'MTs N 1 Surakarta',
+          email: 'zumrotunnafiah2005@gmail.com',
+          ig: 'nazumazum',
+          accent: 'emerald',
+          emblemType: 'lantern'
+        }
+      ];
+
+      const APP_INFO = [
+        { label: 'Mata Pelajaran', value: 'Bahasa Arab' },
+        { label: 'Sasaran Siswa', value: 'Kelas VIII MTs N 1 Surakarta' },
+        { label: 'Program Studi', value: 'Pendidikan Bahasa Arab (PBA)' },
+        { label: 'Instansi Pengembang', value: 'UIN Raden Mas Said Surakarta' },
+        { label: 'Fokus Materi', value: "Pengayaan Mufrodat & Qira'ah Tanpa Harakat" },
+        { label: 'Tahun Pembuatan', value: '2026' }
+      ];
+
+      /* =====================================================================
+         2. GENERATOR LAMBANG ORNAMEN ISLAMI (RUB EL HIZB) TANPA FOTO
+         ===================================================================== */
+      function createIslamicEmblemSVG(member) {
+        const isGold = member.accent === 'gold';
+        const gradId = 'emblem-grad-' + member.id;
+        const ringColor = isGold ? '#d97706' : '#047857';
+        const innerStroke = isGold ? '#fbbf24' : '#34d399';
+        const startColor = isGold ? '#b45309' : '#064e3b';
+        const endColor = isGold ? '#f59e0b' : '#059669';
+
+        // Ikon kecil tematik ilmu pengetahuan di sudut bawah lambang
+        let miniIcon = '';
+        if (member.emblemType === 'quill') {
+          miniIcon = '<path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />';
+        } else if (member.emblemType === 'book') {
+          miniIcon = '<path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />';
+        } else {
+          miniIcon = '<path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />';
+        }
+
+        return `
+          <div class="relative w-24 h-24 flex items-center justify-center select-none" aria-hidden="true">
+            <svg class="w-24 h-24 drop-shadow-sm" viewBox="0 0 100 100" fill="none">
+              <defs>
+                <linearGradient id="${gradId}" x1="12" y1="12" x2="88" y2="88" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="${startColor}" />
+                  <stop offset="100%" stop-color="${endColor}" />
+                </linearGradient>
+              </defs>
+
+              <!-- Bintang Islami 8 Sudut (Rub el Hizb) -->
+              <rect x="20" y="20" width="60" height="60" rx="10" fill="url(#${gradId})" opacity="0.16" stroke="${ringColor}" stroke-width="1.6" />
+              <rect x="20" y="20" width="60" height="60" rx="10" transform="rotate(45 50 50)" fill="url(#${gradId})" opacity="0.22" stroke="${ringColor}" stroke-width="1.6" />
+
+              <!-- Lingkaran Inti Medali -->
+              <circle cx="50" cy="50" r="30" fill="url(#${gradId})" />
+              <circle cx="50" cy="50" r="25.5" stroke="${innerStroke}" stroke-width="1.2" stroke-dasharray="3 2.5" opacity="0.85" />
+
+              <!-- Titik Ornamen 4 Arah -->
+              <circle cx="50" cy="11" r="2.2" fill="#f59e0b" />
+              <circle cx="50" cy="89" r="2.2" fill="#f59e0b" />
+              <circle cx="11" cy="50" r="2.2" fill="#f59e0b" />
+              <circle cx="89" cy="50" r="2.2" fill="#f59e0b" />
+
+              <!-- Monogram Inisial Pengembang -->
+              <text x="50" y="57" text-anchor="middle" fill="#ffffff" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="22" letter-spacing="0.5">
+                ${member.inisial}
+              </text>
+            </svg>
+
+            <!-- Lencana Ikon Ilmu di Sudut Kanan Bawah -->
+            <span class="absolute bottom-0.5 right-0.5 w-7 h-7 rounded-xl bg-white border-2 ${isGold ? 'border-amber-200 text-goldsoft-600' : 'border-emeraldbrand-200 text-emeraldbrand-700'} flex items-center justify-center shadow-sm">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                ${miniIcon}
+              </svg>
+            </span>
+          </div>
+        `;
+      }
+
+      /* =====================================================================
+         3. RENDER KARTU 3 PENGEMBANG & INFORMASI APLIKASI
+         ===================================================================== */
+      const teamGridEl = document.getElementById('team-grid');
+      const appInfoListEl = document.getElementById('app-info-list');
+
+      function renderTeam() {
+        try {
+          teamGridEl.innerHTML = TEAM_MEMBERS.map(function (member) {
+            const isGold = member.accent === 'gold';
+            const topBar = isGold
+              ? 'from-goldsoft-600 via-amber-500 to-emeraldbrand-600'
+              : 'from-emeraldbrand-800 via-emeraldbrand-600 to-goldsoft-500';
+            const nimBadgeClass = isGold
+              ? 'bg-amber-50 text-amber-900 border-amber-200'
+              : 'bg-emeraldbrand-50 text-emeraldbrand-800 border-emeraldbrand-200';
+
+            return `
+              <article class="animate-fade-up bg-white rounded-3xl shadow-sm hover:shadow-md border border-cream-200 hover:border-emeraldbrand-600/40 transition-all overflow-hidden flex flex-col justify-between">
+                <div>
+                  <!-- Aksen garis atas -->
+                  <div class="h-1.5 w-full bg-gradient-to-r ${topBar}"></div>
+
+                  <div class="p-5 sm:p-6 flex flex-col items-center text-center">
+                    <!-- Lambang Ornamen Islami (Tanpa Foto) -->
+                    <div class="mb-3.5">
+                      ${createIslamicEmblemSVG(member)}
+                    </div>
+
+                    <!-- Badge NIM -->
+                    <span class="inline-flex items-center px-3 py-0.5 rounded-full text-[11px] font-bold border ${nimBadgeClass} mb-2">
+                      NIM. ${member.nim}
+                    </span>
+
+                    <!-- Nama, Prodi & Instansi -->
+                    <h4 class="text-base sm:text-lg font-extrabold text-slate-900 leading-snug">
+                      ${member.nama}
+                    </h4>
+                    <p class="text-xs font-bold text-emeraldbrand-700 mt-1">
+                      ${member.prodi}
+                    </p>
+                    <p class="text-[11px] text-slate-500 mt-0.5">
+                      ${member.kampus}
+                    </p>
+
+                    <!-- Tag Sasaran Sekolah -->
+                    <span class="mt-2.5 inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg text-[10px] font-bold bg-cream-100 text-slate-600 border border-cream-200">
+                      Untuk ${member.sasaran}
+                    </span>
+                  </div>
+                </div>
+
+                <!-- Area Kontak: Email & Instagram -->
+                <div class="px-5 pb-5 pt-3.5 border-t border-dashed border-cream-200 bg-cream-50/75 space-y-2.5">
+                  <!-- Baris Info Kontak Ringkas -->
+                  <div class="space-y-1.5 text-[11px] text-slate-600">
+                    <div class="flex items-center justify-center gap-1.5 font-semibold break-all" title="${member.email}">
+                      <svg class="w-3.5 h-3.5 text-emeraldbrand-700 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                      </svg>
+                      <span>${member.email}</span>
+                    </div>
+                    <div class="flex items-center justify-center gap-1.5 font-bold text-amber-800">
+                      <svg class="w-3.5 h-3.5 text-goldsoft-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <rect x="2.5" y="2.5" width="19" height="19" rx="5" />
+                        <circle cx="12" cy="12" r="4" />
+                        <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+                      </svg>
+                      <span>@${member.ig}</span>
+                    </div>
+                  </div>
+
+                  <!-- Tombol Aksi: Salin Email, Kirim Email, Buka Instagram -->
+                  <div class="grid grid-cols-2 gap-2 pt-0.5">
+                    <button type="button"
+                            data-copy-email="${member.email}"
+                            data-member-name="${member.nama}"
+                            class="btn-copy-email inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-emeraldbrand-700 text-white hover:bg-emeraldbrand-800 active:scale-[0.98] transition-all cursor-pointer">
+                      <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                      </svg>
+                      Salin Email
+                    </button>
+                    <a href="https://instagram.com/${member.ig}"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold bg-amber-50 text-amber-900 border border-amber-200 hover:bg-amber-100 active:scale-[0.98] transition-all">
+                      <svg class="w-3.5 h-3.5 text-goldsoft-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <rect x="2.5" y="2.5" width="19" height="19" rx="5" />
+                        <circle cx="12" cy="12" r="4" />
+                        <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+                      </svg>
+                      Instagram
+                    </a>
+                  </div>
+                </div>
+              </article>
+            `;
+          }).join('');
+
+          // Render daftar informasi aplikasi
+          appInfoListEl.innerHTML = APP_INFO.map(function (row) {
+            return `
+              <div class="py-2.5 flex flex-col sm:flex-row sm:items-start sm:justify-between gap-1">
+                <dt class="text-slate-500 font-medium shrink-0 sm:w-40">${row.label}</dt>
+                <dd class="font-bold text-slate-800 sm:text-right">${row.value}</dd>
+              </div>
+            `;
+          }).join('');
+        } catch (err) {
+          console.error('Gagal merender data tim pengembang:', err);
+        }
+      }
+
+      /* =====================================================================
+         4. TOAST NOTIFIKASI & SALIN EMAIL AMAN (TANPA ALERT)
+         ===================================================================== */
+      let toastTimer = null;
+      const toastContainer = document.getElementById('toast-container');
+      const toastTitle = document.getElementById('toast-title');
+      const toastMessage = document.getElementById('toast-message');
+      const toastClose = document.getElementById('toast-close');
+
+      function showToast(title, message) {
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTitle.textContent = title;
+        toastMessage.textContent = message;
+        toastContainer.classList.remove('opacity-0', '-translate-y-4');
+        toastContainer.classList.add('opacity-100', 'translate-y-0');
+        toastTimer = setTimeout(hideToast, 3600);
+      }
+
+      function hideToast() {
+        toastContainer.classList.remove('opacity-100', 'translate-y-0');
+        toastContainer.classList.add('opacity-0', '-translate-y-4');
+      }
+
+      toastClose.addEventListener('click', hideToast);
+
+      function copyTextSafe(text) {
+        try {
+          const tempInput = document.createElement('textarea');
+          tempInput.value = text;
+          tempInput.setAttribute('readonly', '');
+          tempInput.style.position = 'fixed';
+          tempInput.style.opacity = '0';
+          document.body.appendChild(tempInput);
+          tempInput.select();
+          const ok = document.execCommand('copy');
+          document.body.removeChild(tempInput);
+          return ok;
+        } catch (err) {
+          return false;
+        }
+      }
+
+      teamGridEl.addEventListener('click', function (e) {
+        const copyBtn = e.target.closest('.btn-copy-email');
+        if (!copyBtn) return;
+
+        const email = copyBtn.getAttribute('data-copy-email') || '';
+        const name = copyBtn.getAttribute('data-member-name') || 'Pengembang';
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(email).then(function () {
+            showToast('Email ' + name + ' Disalin', email + ' berhasil disalin ke papan klip.');
+          }).catch(function () {
+            const copied = copyTextSafe(email);
+            showToast(copied ? 'Email ' + name + ' Disalin' : 'Email ' + name, copied ? email + ' berhasil disalin ke papan klip.' : email);
+          });
+        } else {
+          const copied = copyTextSafe(email);
+          showToast(copied ? 'Email ' + name + ' Disalin' : 'Email ' + name, copied ? email + ' berhasil disalin ke papan klip.' : email);
+        }
+      });
+
+      /* =====================================================================
+         5. MODAL PILIH MATERI DARI TOMBOL FOOTER "MATERI"
+         ===================================================================== */
+      const materiModal = document.getElementById('materi-modal');
+      const btnOpenMateriModal = document.getElementById('btn-open-materi-modal');
+      const btnCloseMateriModal = document.getElementById('close-materi-modal');
+
+      function openMateriModal() {
+        materiModal.classList.remove('hidden');
+        materiModal.classList.add('flex');
+      }
+
+      function closeMateriModal() {
+        materiModal.classList.add('hidden');
+        materiModal.classList.remove('flex');
+      }
+
+      btnOpenMateriModal.addEventListener('click', openMateriModal);
+      btnCloseMateriModal.addEventListener('click', closeMateriModal);
+
+      materiModal.addEventListener('click', function (e) {
+        if (e.target === materiModal) closeMateriModal();
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !materiModal.classList.contains('hidden')) {
+          closeMateriModal();
+        }
+      });
+
+      /* =====================================================================
+         6. INISIALISASI HALAMAN
+         ===================================================================== */
+      renderTeam();
+    })();
+  </script>
+</body>
+</html>
